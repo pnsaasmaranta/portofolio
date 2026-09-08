@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class', // Mengaktifkan fitur dark mode berbasis class
             theme: {
                 extend: {
                     colors: {
@@ -22,24 +23,31 @@
     </script>
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="bg-darkBg text-white font-sans antialiased selection:bg-accentPurple selection:text-white">
+<body class="bg-slate-50 dark:bg-darkBg text-slate-900 dark:text-white font-sans antialiased selection:bg-accentPurple selection:text-white transition-colors duration-300">
 
     <header>
-        <nav class="fixed top-0 left-0 w-full z-50 bg-darkBg/80 backdrop-blur-md border-b border-borderPurple/50">
-            <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between relative">
+        <nav class="fixed top-0 left-0 w-full z-50 bg-white/80 dark:bg-darkBg/80 backdrop-blur-md border-b border-slate-200 dark:border-borderPurple/50 transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
                 <!-- Logo Kelompok -->
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-accentPurple to-accentPink flex items-center justify-center font-bold text-lg shadow-lg shadow-accentPurple/30">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-accentPurple to-accentPink flex items-center justify-center font-bold text-lg text-white shadow-lg shadow-accentPurple/30">
                         K8
                     </div>
-                    <span class="font-bold text-xl tracking-wide">Kelompok 8</span>
+                    <span class="font-bold text-xl tracking-wide text-slate-900 dark:text-white">Kelompok 8</span>
                 </div>
                 
-                <!-- Menu Navigasi -->
-                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
-                    <a href="#work" class="hover:text-accentPink transition">WORK</a>
-                    <a href="#about" class="hover:text-accentPink transition">ABOUT</a>
-                    <a href="#contact" class="hover:text-accentPink transition">CONTACT</a>
+                <!-- Menu Navigasi & Tombol Toggle Mode -->
+                <div class="flex items-center gap-6">
+                    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-gray-300">
+                        <a href="#work" class="hover:text-accentPink transition">WORK</a>
+                        <a href="#about" class="hover:text-accentPink transition">ABOUT</a>
+                        <a href="#contact" class="hover:text-accentPink transition">CONTACT</a>
+                    </div>
+
+                    <!-- Tombol Gelap / Terang -->
+                    <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-xl border border-slate-200 dark:border-borderPurple/60 bg-slate-100 dark:bg-cardBg text-slate-700 dark:text-gray-300 hover:text-accentPink dark:hover:text-accentPink hover:border-accentPurple transition flex items-center justify-center shadow-sm">
+                        <!-- Ikon diisi otomatis oleh JavaScript -->
+                    </button>
                 </div>
             </div>
         </nav>
@@ -48,149 +56,221 @@
     <main>
         <!-- Section Beranda -->
         <section id="beranda" class="pt-36 pb-20 px-6 max-w-7xl mx-auto min-h-screen flex flex-col justify-center">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
-                <div class="lg:col-span-2 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accentPurple/40 bg-accentPurple/10 text-accentPink text-xs font-semibold tracking-wider uppercase">
-                        <span class="w-2 h-2 rounded-full bg-accentPink animate-ping"></span>
-                        2026
-                    </div>
-                    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight">
-                        PORTOFOLIO <br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-400">KELOMPOK 8</span>
-                    </h1>
-                    <p class="text-2xl font-light text-gray-300 h-10">
-                        Kami <span id="typing-text" class="font-semibold text-accentPink border-r-2 border-accentPink pr-1"></span>
-                    </p>
-                    <p class="text-gray-400 max-w-xl text-base leading-relaxed">
-                        Tim dari 4 mahasiswa yang membangun solusi digital inovatif — dari konsep desain hingga deployment penuh.
-                    </p>
-
-                    <div class="flex flex-wrap gap-4 pt-4">
-                        <a href="#proyek" class="bg-gradient-to-r from-accentPurple to-accentPink px-6 py-3 rounded-xl font-semibold flex items-center gap-2 hover:gap-3 transition-all shadow-lg shadow-accentPurple/30">
-                            LIHAT PROYEK <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </a>
-                    </div>
+            <div class="max-w-3xl space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accentPurple/40 bg-accentPurple/10 text-accentPink text-xs font-semibold tracking-wider uppercase">
+                    <span class="w-2 h-2 rounded-full bg-accentPink animate-ping"></span>
+                    2026
                 </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight">
+                    PORTOFOLIO <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-slate-700 to-slate-500 dark:from-white dark:via-gray-200 dark:to-gray-400">KELOMPOK 8</span>
+                </h1>
+                <p class="text-2xl font-light text-slate-700 dark:text-gray-300 h-10">
+                    Kami <span id="typing-text" class="font-semibold text-accentPink border-r-2 border-accentPink pr-1"></span>
+                </p>
+                <p class="text-slate-600 dark:text-gray-400 max-w-xl text-base leading-relaxed">
+                    Tim dari 4 mahasiswa yang membangun solusi digital inovatif — dari konsep desain hingga deployment penuh.
+                </p>
+
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#work" class="bg-gradient-to-r from-accentPurple to-accentPink text-white px-6 py-3 rounded-xl font-semibold flex items-center gap-2 hover:gap-3 transition-all shadow-lg shadow-accentPurple/30">
+                        LIHAT PROYEK <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
         </section>
 
         <!-- Section Work -->
-        <section id="work" class="py-20 px-6 max-w-7xl mx-auto border-t border-borderPurple/30">
-            <div class="mb-10">
-                <span class="text-xs font-mono text-accentPink uppercase tracking-widest">02. PROYEK KAMI</span>
-                <h2 class="text-3xl md:text-4xl font-bold mt-1">Karya & Eksplorasi</h2>
+        <section id="work" class="py-20 px-6 max-w-7xl mx-auto border-t border-slate-200 dark:border-borderPurple/30">
+            <div class="space-y-2 mb-10">
+                <span class="text-xs font-mono text-accentPink uppercase tracking-widest">PROYEK KAMI</span>
+                <h2 class="text-3xl md:text-4xl font-bold">Karya & <span class="text-accentPurple">Eksplorasi</span></h2>
+                <p class="text-slate-600 dark:text-gray-400 text-sm max-w-xl pt-1">
+                    Dua fokus proyek utama yang kami kembangkan untuk memenuhi kebutuhan sektor industri dan edukasi.
+                </p>
             </div>
 
-            <!-- Empty State / Coming Soon -->
-            <div class="bg-cardBg/40 border border-borderPurple/60 p-12 md:p-16 rounded-3xl text-center flex flex-col items-center justify-center space-y-4 shadow-xl">
-                <div class="w-16 h-16 rounded-2xl bg-accentPurple/20 text-accentPink flex items-center justify-center mb-2">
-                    <i data-lucide="folder-kanban" class="w-8 h-8"></i>
+            <!-- Grid 2 Proyek: Industry & Education -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Card 1: Projek Industry -->
+                <div class="bg-white dark:bg-cardBg border border-slate-200 dark:border-borderPurple/60 rounded-3xl overflow-hidden hover:border-accentPurple transition duration-300 group flex flex-col justify-between shadow-xl">
+                    <div>
+                        <div class="relative w-full h-64 bg-slate-100 dark:bg-darkBg/80 overflow-hidden border-b border-slate-200 dark:border-borderPurple/40">
+                            <img src="proyek-industry.jpg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            
+                            <div class="absolute top-4 left-4">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 dark:bg-darkBg/80 backdrop-blur-md border border-slate-200 dark:border-accentPurple/40 text-accentPink text-xs font-mono font-semibold shadow-md">
+                                    <i data-lucide="factory" class="w-3.5 h-3.5"></i> Industry
+                                </span>
+                            </div>
+
+                            <div class="absolute top-4 right-4">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 dark:bg-darkBg/80 backdrop-blur-md border border-slate-200 dark:border-accentPurple/40 text-accentPink text-[10px] font-mono shadow-md">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-accentPink animate-pulse"></span>
+                                    Coming Soon
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 md:p-8 space-y-4">
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-accentPink transition">
+                                Projek Industry
+                            </h3>
+                        </div>
+                    </div>
                 </div>
-                <h3 class="text-2xl font-bold">Proyek Sedang Dalam Pengerjaan</h3>
-                <div class="pt-4">
-                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accentPurple/40 bg-accentPurple/10 text-accentPink text-xs font-mono">
-                        <span class="w-2 h-2 rounded-full bg-accentPink animate-pulse"></span>
-                        Coming Soon
-                    </span>
+
+                <!-- Card 2: Projek Education -->
+                <div class="bg-white dark:bg-cardBg border border-slate-200 dark:border-borderPurple/60 rounded-3xl overflow-hidden hover:border-accentPurple transition duration-300 group flex flex-col justify-between shadow-xl">
+                    <div>
+                        <div class="relative w-full h-64 bg-slate-100 dark:bg-darkBg/80 overflow-hidden border-b border-slate-200 dark:border-borderPurple/40">
+                            <img src="proyek-education.jpg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            
+                            <div class="absolute top-4 left-4">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 dark:bg-darkBg/80 backdrop-blur-md border border-slate-200 dark:border-accentPurple/40 text-accentPink text-xs font-mono font-semibold shadow-md">
+                                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Education
+                                </span>
+                            </div>
+
+                            <div class="absolute top-4 right-4">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 dark:bg-darkBg/80 backdrop-blur-md border border-slate-200 dark:border-accentPurple/40 text-accentPink text-[10px] font-mono shadow-md">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-accentPink animate-pulse"></span>
+                                    Coming Soon
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 md:p-8 space-y-4">
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-accentPink transition">
+                                Projek Education
+                            </h3>
+                        </div>
+                    </div>
                 </div>
+
             </div>
         </section>
 
         <!-- Section About (Tim Kami) -->
-        <section id="about" class="py-20 px-6 max-w-7xl mx-auto border-t border-borderPurple/30">
+        <section id="about" class="py-20 px-6 max-w-7xl mx-auto border-t border-slate-200 dark:border-borderPurple/30">
             <div class="space-y-2 mb-10">
-                <span class="text-xs font-mono text-accentPink uppercase tracking-widest">02. TIM KAMI</span>
+                <span class="text-xs font-mono text-accentPink uppercase tracking-widest">TIM KAMI</span>
                 <h2 class="text-3xl md:text-4xl font-bold">Orang di <span class="text-accentPurple">Balik Layar</span></h2>
-                <p class="text-gray-400 text-sm max-w-xl pt-1">
+                <p class="text-slate-600 dark:text-gray-400 text-sm max-w-xl pt-1">
                     Kolaborasi 4 anggota tim dengan peran spesifik dalam perancangan UI/UX dan sistem pengembangan web.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Habibullah Zamzami -->
-                <div class="bg-cardBg border border-borderPurple/60 p-6 rounded-2xl hover:border-accentPurple transition flex flex-col justify-between">
+                <!-- Zacky -->
+                <div class="bg-white dark:bg-cardBg border border-slate-200 dark:border-borderPurple/60 rounded-2xl overflow-hidden hover:border-accentPurple transition group flex flex-col justify-between shadow-md">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-accentPurple/20 text-accentPink font-bold flex items-center justify-center">HZ</div>
-                            <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-accentPurple/10 border border-accentPurple/30 text-accentPink uppercase font-semibold">Project Lead</span>
+                        <div class="relative w-full h-60 bg-slate-100 dark:bg-darkBg/80 overflow-hidden border-b border-slate-200 dark:border-borderPurple/40">
+                            <img src="foto-zacky.jpg" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/90 dark:bg-darkBg/80 backdrop-blur-md border border-slate-200 dark:border-accentPurple/40 text-accentPink uppercase font-semibold shadow-md">
+                                Project Lead
+                            </span>
                         </div>
-                        <h4 class="font-bold text-lg">Habibullah Zamzami</h4>
-                        <p class="text-gray-400 text-xs mt-1">S1 Pendidikan Teknik Informatika</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-borderPurple/40 text-xs text-gray-300 leading-relaxed">
-                        <span class="font-semibold text-white block mb-1">Peran Pengembangan:</span>
-                        Memimpin alur proyek, riset kebutuhan pengguna, serta merancang konsep UI/UX utama.
+                        
+                        <div class="p-5">
+                            <h4 class="font-bold text-base text-slate-900 dark:text-white">M. Kharissah Ibnu Z.</h4>
+                            <p class="text-slate-500 dark:text-gray-400 text-xs mt-0.5">S1 Pendidikan Teknik Informatika</p>
+                            <p class="mt-4 text-xs text-slate-600 dark:text-gray-300 leading-relaxed border-t border-slate-100 dark:border-borderPurple/40 pt-3">
+                                Memimpin alur proyek, riset kebutuhan pengguna, serta merancang konsep UI/UX utama.
+                            </p>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Javansa Ad'hatia Asmaranta -->
-                <div class="bg-cardBg border border-borderPurple/60 p-6 rounded-2xl hover:border-accentPurple transition flex flex-col justify-between">
+                <!-- vansa -->
+                <div class="bg-white dark:bg-cardBg border border-slate-200 dark:border-borderPurple/60 rounded-2xl overflow-hidden hover:border-accentPurple transition group flex flex-col justify-between shadow-md">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-accentPurple/20 text-accentPink font-bold flex items-center justify-center">JAA</div>
-                            <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-accentPurple/10 border border-accentPurple/30 text-accentPink uppercase font-semibold">Frontend Dev</span>
+                        <div class="relative w-full h-60 bg-slate-100 dark:bg-darkBg/80 overflow-hidden border-b border-slate-200 dark:border-borderPurple/40">
+                            <img src="foto-vansa.jpg" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/90 dark:bg-darkBg/80 backdrop-blur-md border border-slate-200 dark:border-accentPurple/40 text-accentPink uppercase font-semibold shadow-md">
+                                Frontend Dev
+                            </span>
                         </div>
-                        <h4 class="font-bold text-lg">Javansa Ad'hatia A.</h4>
-                        <p class="text-gray-400 text-xs mt-1">S1 Pendidikan Teknik Informatika</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-borderPurple/40 text-xs text-gray-300 leading-relaxed">
-                        <span class="font-semibold text-white block mb-1">Peran Pengembangan:</span>
-                        Menerjemahkan desain wireframe/prototype menjadi kode antarmuka web yang responsif.
+                        
+                        <div class="p-5">
+                            <h4 class="font-bold text-base text-slate-900 dark:text-white">Javansa Ad'hatia A.</h4>
+                            <p class="text-slate-500 dark:text-gray-400 text-xs mt-0.5">S1 Pendidikan Teknik Informatika</p>
+                            <p class="mt-4 text-xs text-slate-600 dark:text-gray-300 leading-relaxed border-t border-slate-100 dark:border-borderPurple/40 pt-3">
+                                Menerjemahkan desain wireframe/prototype menjadi kode antarmuka web yang responsif.
+                            </p>
+                        </div>
                     </div>
                 </div>
 
-                <!-- M. Kharissah Ibnu Zacky -->
-                <div class="bg-cardBg border border-borderPurple/60 p-6 rounded-2xl hover:border-accentPurple transition flex flex-col justify-between">
+                <!-- Zami -->
+                <div class="bg-white dark:bg-cardBg border border-slate-200 dark:border-borderPurple/60 rounded-2xl overflow-hidden hover:border-accentPurple transition group flex flex-col justify-between shadow-md">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-accentPurple/20 text-accentPink font-bold flex items-center justify-center">MKIZ</div>
-                            <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-accentPurple/10 border border-accentPurple/30 text-accentPink uppercase font-semibold">Backend Dev</span>
+                        <div class="relative w-full h-60 bg-slate-100 dark:bg-darkBg/80 overflow-hidden border-b border-slate-200 dark:border-borderPurple/40">
+                            <img src="foto-zami.jpg" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/90 dark:bg-darkBg/80 backdrop-blur-md border border-slate-200 dark:border-accentPurple/40 text-accentPink uppercase font-semibold shadow-md">
+                                UI/UX & QA
+                            </span>
                         </div>
-                        <h4 class="font-bold text-lg">M. Kharissah Ibnu Z.</h4>
-                        <p class="text-gray-400 text-xs mt-1">S1 Pendidikan Teknik Informatika</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-borderPurple/40 text-xs text-gray-300 leading-relaxed">
-                        <span class="font-semibold text-white block mb-1">Peran Pengembangan:</span>
-                        Mengembangkan struktur logika server, arsitektur data, serta integrasi sistem backend.
+                        
+                        <div class="p-5">
+                            <h4 class="font-bold text-base text-slate-900 dark:text-white">Habibullah Zamzami</h4>
+                            <p class="text-slate-500 dark:text-gray-400 text-xs mt-0.5">S1 Pendidikan Teknik Informatika</p>
+                            <p class="mt-4 text-xs text-slate-600 dark:text-gray-300 leading-relaxed border-t border-slate-100 dark:border-borderPurple/40 pt-3">
+                                Pengujian interaksi antarmuka (QA) dan penyempurnaan elemen aset visual/desain UI.
+                            </p>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Vijaypal Singh Brara -->
-                <div class="bg-cardBg border border-borderPurple/60 p-6 rounded-2xl hover:border-accentPurple transition flex flex-col justify-between">
+                <div class="bg-white dark:bg-cardBg border border-slate-200 dark:border-borderPurple/60 rounded-2xl overflow-hidden hover:border-accentPurple transition group flex flex-col justify-between shadow-md">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-accentPurple/20 text-accentPink font-bold flex items-center justify-center">VSB</div>
-                            <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-accentPurple/10 border border-accentPurple/30 text-accentPink uppercase font-semibold">UI/UX & QA</span>
+                        <div class="relative w-full h-60 bg-slate-100 dark:bg-darkBg/80 overflow-hidden border-b border-slate-200 dark:border-borderPurple/40">
+                            <img src="foto-vijay.jpg" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/90 dark:bg-darkBg/80 backdrop-blur-md border border-slate-200 dark:border-accentPurple/40 text-accentPink uppercase font-semibold shadow-md">
+                                Backend Dev
+                            </span>
                         </div>
-                        <h4 class="font-bold text-lg">Vijaypal Singh Brara</h4>
-                        <p class="text-gray-400 text-xs mt-1">S1 Pendidikan Teknik Informatika</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-borderPurple/40 text-xs text-gray-300 leading-relaxed">
-                        <span class="font-semibold text-white block mb-1">Peran Pengembangan:</span>
-                        Pengujian interaksi antarmuka (QA) dan penyempurnaan elemen aset visual/desain UI.
+                        
+                        <div class="p-5">
+                            <h4 class="font-bold text-base text-slate-900 dark:text-white">Vijaypal Singh Brara</h4>
+                            <p class="text-slate-500 dark:text-gray-400 text-xs mt-0.5">S1 Pendidikan Teknik Informatika</p>
+                            <p class="mt-4 text-xs text-slate-600 dark:text-gray-300 leading-relaxed border-t border-slate-100 dark:border-borderPurple/40 pt-3">
+                                Mengembangkan struktur logika server, arsitektur data, serta integrasi sistem backend.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Section Contact -->
-        <section id="contact" class="py-20 px-6 max-w-7xl mx-auto border-t border-borderPurple/30">
-            <div class="space-y-2 mb-10">
-                <span class="text-xs font-mono text-accentPink uppercase tracking-widest">03. HUBUNGI KAMI</span>
+        <section id="contact" class="py-20 px-6 max-w-7xl mx-auto border-t border-slate-200 dark:border-borderPurple/30">
+            <div class="max-w-2xl mx-auto text-center space-y-3 mb-10">
+                <span class="text-xs font-mono text-accentPink uppercase tracking-widest">HUBUNGI KAMI</span>
                 <h2 class="text-3xl md:text-4xl font-bold">Mari Terhubung</h2>
+                <p class="text-slate-600 dark:text-gray-400 text-sm leading-relaxed">
+                    Punya pertanyaan tentang proyek kami atau ingin berkolaborasi? Kami selalu terbuka untuk berdiskusi.
+                </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="bg-cardBg border border-borderPurple/60 p-8 rounded-3xl flex flex-col justify-between">
-                    <div>
-                        <h3 class="text-2xl font-bold mb-3">Kelompok 8</h3>
-                        <p class="text-gray-400 text-sm mb-6">Punya pertanyaan tentang proyek kami atau ingin berkolaborasi?<br>Kami senang mendengar dari Anda.</p>
+            <div class="max-w-2xl mx-auto bg-white/80 dark:bg-cardBg/80 border border-slate-200 dark:border-borderPurple/60 p-8 md:p-10 rounded-3xl backdrop-blur-sm shadow-xl space-y-6">
+                <div class="flex items-center gap-4 border-b border-slate-200 dark:border-borderPurple/40 pb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-accentPurple/20 to-accentPink/20 border border-accentPurple/30 flex items-center justify-center text-accentPink shrink-0">
+                        <i data-lucide="users" class="w-6 h-6"></i>
                     </div>
-                    
-                    <div class="space-y-4 text-sm font-mono border-t border-borderPurple/50 pt-6">
-                        <div class="flex justify-between gap-4">
-                            <span class="text-gray-500">Email</span>
-                            <span class="text-gray-200">kelompok8@kampus.ac.id</span>
-                        </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">K8</h3>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-2xl bg-slate-100/80 dark:bg-darkBg/60 border border-slate-200 dark:border-borderPurple/40 gap-2 hover:border-accentPurple/40 transition">
+                        <span class="text-xs text-slate-500 dark:text-gray-400 font-mono flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-accentPink"></i> Email
+                        </span>
+                        <span class="text-sm font-mono text-slate-900 dark:text-white font-medium select-all">kelompok8@kampus.ac.id</span>
                     </div>
                 </div>
             </div>
@@ -199,8 +279,8 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-borderPurple/40 py-8 px-6">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+    <footer class="border-t border-slate-200 dark:border-borderPurple/40 py-8 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-gray-500 gap-4">
             <p>© 2026 - K8</p>
         </div>
     </footer>
