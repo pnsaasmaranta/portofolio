@@ -3,64 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan Proyek - FIS Student Hub</title>
+    <title>FIS Student Hub | Laporan Desain</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { accentPurple: '#8b5cf6', accentPink: '#d946ef', darkBg: '#0b0614' } } } }
+    </script>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans">
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
 
-    <!-- Navigasi Sticky -->
-    <nav class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="index.html" class="font-bold text-violet-600 flex items-center gap-2"><i data-lucide="chevron-left"></i> Kembali</a>
-            <span class="font-bold">Laporan FIS Student Hub</span>
+    <!-- Sticky Navigation -->
+    <nav class="sticky top-0 bg-white/95 backdrop-blur shadow-sm z-50 py-4 border-b border-slate-200">
+        <div class="max-w-5xl mx-auto px-6 flex overflow-x-auto gap-4 text-xs font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap">
+            <a href="#bab1" class="hover:text-accentPurple">1 Overview</a>
+            <a href="#bab2" class="hover:text-accentPurple">2 Background</a>
+            <a href="#bab3" class="hover:text-accentPurple">3 Research</a>
+            <a href="#bab4" class="hover:text-accentPurple">4 Solution</a>
+            <a href="#bab5" class="hover:text-accentPurple">5 Testing</a>
+            <a href="#penutup" class="hover:text-accentPurple">Penutup</a>
         </div>
     </nav>
 
-    <main class="max-w-4xl mx-auto px-6 pt-24 pb-20 space-y-16">
+    <main class="max-w-4xl mx-auto px-6 py-16 space-y-24">
         
+        <!-- Bab 1 -->
         <section id="bab1">
-            <h2 class="text-3xl font-bold mb-4">Bab 1: Project Overview</h2>
-            <p><strong>Deskripsi:</strong> FIS Student Hub adalah platform terpusat untuk pelaporan fasilitas, jadwal, dan aduan akademik mahasiswa Sosiologi.</p>
-            <p><strong>Durasi:</strong> 9 November - 14 Desember 2026.</p>
-            <p><strong>Role:</strong> Project Lead, UI/UX Designer, Frontend Dev, Backend Dev.</p>
+            <h1 class="text-4xl font-extrabold mb-6">Bab 1: Project Overview</h1>
+            <h3 class="font-bold text-lg mb-2">1.1 Gambaran Umum</h3>
+            <p class="mb-4">FIS Student Hub adalah platform web yang berfungsi sebagai pusat informasi jadwal, fasilitas, dan kanal aduan akademik untuk mahasiswa Pendidikan Sosiologi. Fitur utama mencakup Dasbor Jadwal Terpusat, Sistem Lapor Fasilitas, dan Pusat Pengumuman Akademik.</p>
+            
+            <h3 class="font-bold text-lg mb-2">1.2 Peta Fase UCD</h3>
+            <table class="w-full border-collapse border border-slate-200 mb-6 text-sm">
+                <thead><tr class="bg-slate-100"><th>Fase</th><th>Status</th><th>Luaran</th></tr></thead>
+                <tbody>
+                    <tr><td class="p-2 border">Empathize</td><td class="p-2 border">Selesai</td><td class="p-2 border">Transkrip Wawancara</td></tr>
+                    <tr><td class="p-2 border">Define</td><td class="p-2 border">Selesai</td><td class="p-2 border">POV, HMW, RQ</td></tr>
+                    <tr><td class="p-2 border">Ideate</td><td class="p-2 border">Selesai</td><td class="p-2 border">Wireframe/Sitemap</td></tr>
+                    <tr><td class="p-2 border">Prototype</td><td class="p-2 border">Selesai</td><td class="p-2 border">Figma Prototype</td></tr>
+                    <tr><td class="p-2 border">Testing</td><td class="p-2 border">Belum</td><td class="p-2 border">-</td></tr>
+                </tbody>
+            </table>
         </section>
 
+        <!-- Bab 2 -->
         <section id="bab2">
-            <h2 class="text-3xl font-bold mb-4">Bab 2: Background</h2>
-            <p>Mahasiswa Sosiologi menghadapi kendala parkir, jadwal kelas bentrok, dan sistem informasi akademik yang tidak sinkron. Riset menunjukkan kebutuhan mendesak akan platform terintegrasi.</p>
+            <h2 class="text-3xl font-bold mb-6">Bab 2: Background</h2>
+            <p>Mahasiswa Pendidikan Sosiologi UM menghadapi tekanan akademik tinggi akibat beban tugas lapangan dan organisasi. Permasalahan dominan meliputi: ketidakpastian jam kuliah, bentrokan penggunaan ruang, akses Sipejar yang kurang transparan, serta ketiadaan kanal aduan fasilitas resmi.</p>
+            <h3 class="font-bold mt-4 mb-2">2.2 Tabel Kondisi Pengguna</h3>
+            <table class="w-full border-collapse border border-slate-200 text-sm">
+                <thead><tr class="bg-slate-100"><th>Pengguna</th><th>Kebiasaan</th><th>Masalah</th></tr></thead>
+                <tbody>
+                    <tr><td class="p-2 border">Mahasiswa</td><td class="p-2 border">Koordinasi via WA</td><td class="p-2 border">Informasi tercecer</td></tr>
+                    <tr><td class="p-2 border">Mahasiswa</td><td class="p-2 border">Turun Lapangan</td><td class="p-2 border">Waktu terbuang</td></tr>
+                </tbody>
+            </table>
         </section>
 
+        <!-- Bab 3 -->
         <section id="bab3">
-            <h2 class="text-3xl font-bold mb-4">Bab 3: Research</h2>
-            <p><strong>Metode:</strong> Wawancara mendalam kepada 4 narasumber.</p>
-            <h3 class="text-xl font-semibold mt-4">Draft</h3>
-            <p><strong>POV:</strong> Mahasiswa butuh platform terpusat karena sistem saat ini (WA/Sipejar) tidak sinkron.</p>
-            <p><strong>HMW:</strong> Bagaimana memusatkan informasi fasilitas dan jadwal agar mahasiswa terhindar dari kendala koordinasi?</p>
-            <p><strong>RQ:</strong> Apakah fitur notifikasi real-time dan dashboard aduan fasilitas meningkatkan efisiensi informasi akademik?</p>
+            <h2 class="text-3xl font-bold mb-6">Bab 3: Research</h2>
+            <p>Riset dilakukan via wawancara terhadap 4 narasumber mahasiswa Sosiologi angkatan 2024.</p>
+            <!-- [Isi: Placeholder untuk Affinity Diagram, Persona, POV/HMW/RQ] -->
+            <p class="mt-4 italic text-slate-500">Keterbatasan: Sampel terbatas pada satu prodi, potensi bias transkrip otomatis.</p>
         </section>
 
+        <!-- Bab 4 -->
         <section id="bab4">
-            <h2 class="text-3xl font-bold mb-4">Bab 4: Solution</h2>
-            <div class="bg-slate-200 h-64 flex items-center justify-center rounded-xl mb-4">[Isi: Mockup/Wireframe]</div>
-            <a href="https://www.figma.com/proto/38id0gT2QCih0hNJ7WqkzD/FIS-Student-Hub-%E2%80%94-UI-UX-Prototype?node-id=24-795&p=f" class="bg-violet-600 text-white px-6 py-3 rounded-lg font-semibold inline-flex items-center gap-2">
-                Buka di Figma <i data-lucide="external-link"></i>
-            </a>
-            <div class="mt-6 border p-4 rounded-xl">[Isi: Design System (Warna: Primer #8b5cf6, Sekunder #d946ef)]</div>
+            <h2 class="text-3xl font-bold mb-6">Bab 4: Solution</h2>
+            <div class="bg-slate-200 h-64 flex items-center justify-center rounded-2xl mb-6">Galeri Mockup</div>
+            <div class="bg-white p-6 border rounded-2xl">
+                <h4 class="font-bold mb-2">Design System</h4>
+                <p>Warna Primer (#8b5cf6): Branding utama. Warna Sekunder (#d946ef): CTA/Interaksi.</p>
+            </div>
+            <a href="https://www.figma.com/proto/38id0gT2QCih0hNJ7WqkzD/FIS-Student-Hub-%E2%80%94-UI-UX-Prototype?node-id=24-795&p=f" class="inline-block mt-4 bg-accentPurple text-white px-6 py-3 rounded-xl font-bold">Buka di Figma</a>
         </section>
 
-        <section id="bab5">
-            <h2 class="text-3xl font-bold mb-4">Bab 5: Testing</h2>
-            <p>Belum dilaksanakan.</p>
-        </section>
-
-        <section id="penutup">
-            <h2 class="text-3xl font-bold mb-4">Penutup</h2>
-            <p>Diharapkan platform ini dapat meningkatkan efisiensi koordinasi mahasiswa dan pihak prodi di masa depan.</p>
-        </section>
-
+        <!-- Bab 5 & Penutup -->
+        <section id="bab5"><h2 class="text-3xl font-bold mb-4">Bab 5: Testing</h2><p>Belum dilaksanakan.</p></section>
+        <section id="penutup"><h2 class="text-3xl font-bold mb-4">Penutup</h2><p>Diharapkan FIS Student Hub menyederhanakan alur informasi akademik bagi mahasiswa Sosiologi.</p></section>
     </main>
-
-    <script>lucide.createIcons();</script>
 </body>
 </html>
