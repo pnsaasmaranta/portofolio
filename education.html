@@ -3,273 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan Projek Education - FIS Student Hub</title>
+    <title>Laporan Proyek - FIS Student Hub</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        darkBg: '#0b0614',
-                        cardBg: '#130c24',
-                        accentPurple: '#8b5cf6',
-                        accentPink: '#d946ef',
-                        borderPurple: '#2d1b4e'
-                    }
-                }
-            }
-        }
-    </script>
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="bg-darkBg text-white font-sans antialiased">
+<body class="bg-slate-50 text-slate-900 font-sans">
 
-    <!-- Navigasi -->
-    <nav class="fixed top-0 left-0 w-full z-50 bg-darkBg/80 backdrop-blur-md border-b border-borderPurple/50">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <a href="portofolio.html" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-accentPurple to-accentPink flex items-center justify-center font-bold text-lg shadow-lg shadow-accentPurple/30">
-                    K7
-                </a>
-                <span class="font-bold text-xl tracking-wide">Kelompok 7</span>
-            </div>
-            <a href="portofolio.html#proyek" class="text-sm font-medium text-gray-300 hover:text-accentPink transition flex items-center gap-2">
-                <i data-lucide="arrow-left" class="w-4 h-4"></i> KEMBALI
-            </a>
+    <!-- Navigasi Sticky -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="font-bold text-violet-600 flex items-center gap-2"><i data-lucide="chevron-left"></i> Kembali</a>
+            <span class="font-bold">Laporan FIS Student Hub</span>
         </div>
     </nav>
 
-    <div class="max-w-7xl mx-auto px-6 pt-32 pb-20 grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <main class="max-w-4xl mx-auto px-6 pt-24 pb-20 space-y-16">
         
-        <!-- Sidebar Sticky Nav -->
-        <aside class="lg:col-span-3">
-            <div class="sticky top-32 space-y-4 p-6 bg-cardBg/40 border border-borderPurple/50 rounded-2xl">
-                <h3 class="text-xs font-mono text-accentPink uppercase tracking-widest mb-4">Daftar Isi</h3>
-                <nav class="flex flex-col gap-3 text-sm text-gray-400">
-                    <a href="#bab1" class="hover:text-accentPurple transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accentPurple"></span> Bab 1: Introduction</a>
-                    <a href="#bab2" class="hover:text-accentPurple transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accentPurple"></span> Bab 2: Background</a>
-                    <a href="#bab3" class="hover:text-accentPurple transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accentPurple"></span> Bab 3: Data Collection</a>
-                    <a href="#bab4" class="hover:text-accentPurple transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accentPurple"></span> Bab 4: Design Solution</a>
-                    <a href="#bab5" class="hover:text-accentPurple transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accentPurple"></span> Bab 5: Testing</a>
-                    <a href="#penutup" class="hover:text-accentPurple transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accentPurple"></span> Penutup</a>
-                    <a href="#rujukan" class="hover:text-accentPurple transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accentPurple"></span> Rujukan</a>
-                </nav>
-            </div>
-        </aside>
+        <section id="bab1">
+            <h2 class="text-3xl font-bold mb-4">Bab 1: Project Overview</h2>
+            <p><strong>Deskripsi:</strong> FIS Student Hub adalah platform terpusat untuk pelaporan fasilitas, jadwal, dan aduan akademik mahasiswa Sosiologi.</p>
+            <p><strong>Durasi:</strong> 9 November - 14 Desember 2026.</p>
+            <p><strong>Role:</strong> Project Lead, UI/UX Designer, Frontend Dev, Backend Dev.</p>
+        </section>
 
-        <!-- Konten Laporan -->
-        <main class="lg:col-span-9 space-y-24">
-            
-            <!-- Hero -->
-            <section>
-                <span class="text-xs font-mono text-accentPink uppercase tracking-widest">Education Project</span>
-                <h1 class="text-4xl md:text-5xl font-bold mt-4 mb-6">FIS Student Hub: <span class="text-accentPurple">Portal Terpadu Mahasiswa FIS</span></h1>
-                <p class="text-gray-400 leading-relaxed text-lg">
-                    Sebuah platform digital yang dirancang untuk mengintegrasikan pelaporan fasilitas, sistem informasi jadwal, dan kanal aspirasi akademik dalam satu ekosistem yang user-friendly bagi mahasiswa FIS.
-                </p>
-            </section>
+        <section id="bab2">
+            <h2 class="text-3xl font-bold mb-4">Bab 2: Background</h2>
+            <p>Mahasiswa Sosiologi menghadapi kendala parkir, jadwal kelas bentrok, dan sistem informasi akademik yang tidak sinkron. Riset menunjukkan kebutuhan mendesak akan platform terintegrasi.</p>
+        </section>
 
-            <!-- Bab 1 -->
-            <section id="bab1" class="space-y-6">
-                <h2 class="text-2xl font-bold border-b border-borderPurple pb-4">Bab 1: Introduction</h2>
-                <div class="prose prose-invert max-w-none text-gray-300 space-y-4">
-                    <p><strong>Nama Produk:</strong> FIS Student Hub</p>
-                    <p><strong>Visi:</strong> Menjadi pusat kendali digital mahasiswa dalam mengelola urusan akademik dan fasilitas kampus secara efisien dan transparan.</p>
-                    <p><strong>Tim Pengembang:</strong> Kelompok 7 (Arya, Rina, Bima, Nadia)</p>
-                </div>
-            </section>
+        <section id="bab3">
+            <h2 class="text-3xl font-bold mb-4">Bab 3: Research</h2>
+            <p><strong>Metode:</strong> Wawancara mendalam kepada 4 narasumber.</p>
+            <h3 class="text-xl font-semibold mt-4">Draft</h3>
+            <p><strong>POV:</strong> Mahasiswa butuh platform terpusat karena sistem saat ini (WA/Sipejar) tidak sinkron.</p>
+            <p><strong>HMW:</strong> Bagaimana memusatkan informasi fasilitas dan jadwal agar mahasiswa terhindar dari kendala koordinasi?</p>
+            <p><strong>RQ:</strong> Apakah fitur notifikasi real-time dan dashboard aduan fasilitas meningkatkan efisiensi informasi akademik?</p>
+        </section>
 
-            <!-- Bab 2 -->
-            <section id="bab2" class="space-y-6">
-                <h2 class="text-2xl font-bold border-b border-borderPurple pb-4">Bab 2: Background</h2>
-                <div class="prose prose-invert max-w-none text-gray-300 space-y-4 leading-relaxed">
-                    <p>
-                        Berdasarkan observasi awal, mahasiswa Fakultas Ilmu Sosial (FIS) seringkali mengalami hambatan dalam mendapatkan informasi jadwal perkuliahan yang cepat berubah dan proses pelaporan kerusakan sarana prasarana yang tidak transparan. 
-                    </p>
-                    <p>
-                        Masalah utama yang ditemukan adalah fragmentasi informasi: pengumuman tersebar di berbagai grup pesan singkat, sementara aduan akademik tidak memiliki kanal resmi yang terpantau statusnya. Produk ini hadir untuk menjembatani kesenjangan tersebut melalui satu pintu akses digital.
-                    </p>
-                </div>
-            </section>
+        <section id="bab4">
+            <h2 class="text-3xl font-bold mb-4">Bab 4: Solution</h2>
+            <div class="bg-slate-200 h-64 flex items-center justify-center rounded-xl mb-4">[Isi: Mockup/Wireframe]</div>
+            <a href="https://www.figma.com/proto/38id0gT2QCih0hNJ7WqkzD/FIS-Student-Hub-%E2%80%94-UI-UX-Prototype?node-id=24-795&p=f" class="bg-violet-600 text-white px-6 py-3 rounded-lg font-semibold inline-flex items-center gap-2">
+                Buka di Figma <i data-lucide="external-link"></i>
+            </a>
+            <div class="mt-6 border p-4 rounded-xl">[Isi: Design System (Warna: Primer #8b5cf6, Sekunder #d946ef)]</div>
+        </section>
 
-            <!-- Bab 3 -->
-            <section id="bab3" class="space-y-8">
-                <h2 class="text-2xl font-bold border-b border-borderPurple pb-4">Bab 3: Data Collection & Analysis</h2>
-                
-                <div class="space-y-4">
-                    <h3 class="text-xl font-semibold text-accentPurple">Data Collection (Primer)</h3>
-                    <p class="text-gray-300">Dilakukan melalui wawancara mendalam dengan 4 narasumber mahasiswa FIS angkatan 2024.</p>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="p-4 bg-cardBg/60 border border-borderPurple rounded-xl">
-                            <p class="text-sm italic text-gray-400">"Sangat sulit melapor fasilitas rusak, tidak tahu harus ke siapa."</p>
-                            <p class="text-xs text-accentPink mt-2">— Narasumber 1</p>
-                        </div>
-                        <div class="p-4 bg-cardBg/60 border border-borderPurple rounded-xl">
-                            <p class="text-sm italic text-gray-400">"Jadwal sering bentrok dan pengumuman mendadak di grup sering tertimbun chat lain."</p>
-                            <p class="text-xs text-accentPink mt-2">— Narasumber 3</p>
-                        </div>
-                    </div>
-                </div>
+        <section id="bab5">
+            <h2 class="text-3xl font-bold mb-4">Bab 5: Testing</h2>
+            <p>Belum dilaksanakan.</p>
+        </section>
 
-                <div class="space-y-4">
-                    <h3 class="text-xl font-semibold text-accentPurple">Affinity Diagram (Analisis)</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="p-4 bg-accentPurple/10 border border-accentPurple/30 rounded-xl">
-                            <h4 class="font-bold text-accentPurple mb-2">Fasilitas</h4>
-                            <ul class="text-xs text-gray-400 space-y-1">
-                                <li>• Kerusakan AC</li>
-                                <li>• Kursi tidak layak</li>
-                                <li>• Prosedur lapor ribet</li>
-                            </ul>
-                        </div>
-                        <div class="p-4 bg-accentPink/10 border border-accentPink/30 rounded-xl">
-                            <h4 class="font-bold text-accentPink mb-2">Informasi</h4>
-                            <ul class="text-xs text-gray-400 space-y-1">
-                                <li>• Jadwal tidak terpusat</li>
-                                <li>• Pengumuman tertimbun</li>
-                                <li>• Info beasiswa tercecer</li>
-                            </ul>
-                        </div>
-                        <div class="p-4 bg-white/5 border border-white/20 rounded-xl">
-                            <h4 class="font-bold text-gray-300 mb-2">Akademik</h4>
-                            <ul class="text-xs text-gray-400 space-y-1">
-                                <li>• Aduan dosen/KRS</li>
-                                <li>• Butuh kanal anonim</li>
-                                <li>• Transparansi proses</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+        <section id="penutup">
+            <h2 class="text-3xl font-bold mb-4">Penutup</h2>
+            <p>Diharapkan platform ini dapat meningkatkan efisiensi koordinasi mahasiswa dan pihak prodi di masa depan.</p>
+        </section>
 
-                <div class="space-y-4 pt-4 border-t border-borderPurple/30">
-                    <div class="p-6 bg-cardBg rounded-2xl border border-accentPurple/40">
-                        <h4 class="font-mono text-xs text-accentPink mb-2">DESIGN ARTIFACTS (DRAF)</h4>
-                        <div class="space-y-4">
-                            <div>
-                                <span class="text-sm font-bold block">POV Statement:</span>
-                                <p class="text-sm text-gray-400">Mahasiswa FIS membutuhkan cara yang terpusat dan transparan untuk mengelola aduan serta informasi kampus karena sistem manual saat ini menyebabkan kebingungan dan lambatnya penanganan masalah.</p>
-                            </div>
-                            <div>
-                                <span class="text-sm font-bold block">How Might We (HMW):</span>
-                                <p class="text-sm text-gray-400">Bagaimana kita bisa menciptakan sistem satu pintu yang memudahkan mahasiswa melaporkan masalah fasilitas dan memantau progresnya secara real-time?</p>
-                            </div>
-                            <div>
-                                <span class="text-sm font-bold block">Research Question (RQ):</span>
-                                <p class="text-sm text-gray-400">1. Fitur apa yang paling krusial dalam sistem pelaporan bagi mahasiswa?<br>2. Bagaimana desain antarmuka dapat meningkatkan kecepatan akses informasi jadwal?</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+    </main>
 
-            <!-- Bab 4 -->
-            <section id="bab4" class="space-y-8">
-                <h2 class="text-2xl font-bold border-b border-borderPurple pb-4">Bab 4: Design Solution</h2>
-                
-                <div class="space-y-6">
-                    <h3 class="text-xl font-semibold">1. Design System</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="space-y-3">
-                            <p class="text-sm font-medium">Warna Utama (Primer):</p>
-                            <div class="flex gap-4">
-                                <div class="text-center">
-                                    <div class="w-16 h-16 rounded-xl bg-accentPurple border border-white/10 mb-1"></div>
-                                    <span class="text-[10px] font-mono">#8B5CF6</span>
-                                </div>
-                                <div class="text-center">
-                                    <div class="w-16 h-16 rounded-xl bg-accentPink border border-white/10 mb-1"></div>
-                                    <span class="text-[10px] font-mono">#D946EF</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="space-y-3">
-                            <p class="text-sm font-medium">Tombol (Buttons):</p>
-                            <div class="flex flex-wrap gap-3">
-                                <button class="px-4 py-2 bg-accentPurple rounded-lg text-xs font-bold">PRIMARY</button>
-                                <button class="px-4 py-2 border border-accentPurple text-accentPurple rounded-lg text-xs font-bold">SECONDARY</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="space-y-6">
-                    <h3 class="text-xl font-semibold">2. User Flow & Sitemap</h3>
-                    <div class="p-8 bg-white/5 border border-dashed border-borderPurple rounded-3xl text-center">
-                        <p class="text-gray-500 italic mb-4">[Placeholder: SVG User Flow - Mengikuti aturan Look Back]</p>
-                        <!-- Kerangka SVG Sederhana -->
-                        <svg width="200" height="60" viewBox="0 0 200 60" class="mx-auto opacity-30">
-                            <rect x="10" y="20" width="40" height="20" rx="4" fill="currentColor"/>
-                            <line x1="50" y1="30" x2="80" y2="30" stroke="currentColor" stroke-width="2"/>
-                            <rect x="80" y="10" width="40" height="40" rx="4" fill="currentColor"/>
-                            <line x1="120" y1="30" x2="150" y2="30" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="170" cy="30" r="10" fill="currentColor"/>
-                        </svg>
-                    </div>
-                </div>
-
-                <div class="space-y-6">
-                    <h3 class="text-xl font-semibold">3. High-Fidelity Mockup</h3>
-                    <div class="aspect-video w-full bg-cardBg border border-borderPurple rounded-3xl overflow-hidden flex items-center justify-center group relative">
-                        <p class="text-gray-500 font-mono text-sm">[ Preview Gambar Mockup ]</p>
-                        <div class="absolute inset-0 bg-accentPurple/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center backdrop-blur-sm">
-                             <span class="text-xs font-bold px-4 py-2 bg-darkBg border border-accentPurple rounded-full">Coming Soon</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="space-y-6 pt-10">
-                    <h3 class="text-xl font-semibold text-center">Prototype Interaktif</h3>
-                    <div class="w-full h-[600px] rounded-3xl overflow-hidden border border-borderPurple bg-black shadow-2xl">
-                        <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="100%" height="100%" src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2F38id0gT2QCih0hNJ7WqkzD%2FIS-Student-Hub-%25E2%2580%2594-UI-UX-Prototype%3Fnode-id%3D24-795%26p%3Df%26viewport%3D-759%252C-716%252C0.79%26t%3D0QzcNumrvSpk6bWj-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26starting-point-node-id%3D9%253A340%26show-proto-sidebar%3D1%26page-id%3D2%253A203" allowfullscreen></iframe>
-                    </div>
-                    <div class="flex justify-center">
-                        <a href="https://www.figma.com/proto/38id0gT2QCih0hNJ7WqkzD/FIS-Student-Hub-%E2%80%94-UI-UX-Prototype?node-id=24-795&p=f&viewport=-759%2C-716%2C0.79&t=0QzcNumrvSpk6bWj-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=9%3A340&show-proto-sidebar=1&page-id=2%3A203" target="_blank" class="bg-gradient-to-r from-accentPurple to-accentPink px-8 py-4 rounded-2xl font-bold flex items-center gap-3 hover:scale-105 transition-all shadow-xl shadow-accentPurple/20">
-                            BUKA DI FIGMA <i data-lucide="external-link" class="w-5 h-5"></i>
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Bab 5 -->
-            <section id="bab5" class="space-y-6">
-                <h2 class="text-2xl font-bold border-b border-borderPurple pb-4">Bab 5: Testing & Iteration</h2>
-                <div class="p-8 bg-cardBg/40 border border-borderPurple rounded-2xl">
-                    <p class="text-gray-400 italic">"Belum dilaksanakan"</p>
-                    <p class="text-sm text-gray-500 mt-2">Usability Testing dijadwalkan pada tahap pengembangan berikutnya menggunakan metode Maze/Moderated Remote Testing.</p>
-                </div>
-            </section>
-
-            <!-- Penutup -->
-            <section id="penutup" class="space-y-6">
-                <h2 class="text-2xl font-bold border-b border-borderPurple pb-4">Penutup</h2>
-                <p class="text-gray-400 leading-relaxed">
-                    FIS Student Hub diharapkan menjadi solusi nyata dalam digitalisasi layanan fakultas. Dengan fokus pada kemudahan pelaporan dan keterbukaan informasi, produk ini bukan sekadar tugas kuliah, melainkan langkah awal menuju kampus cerdas.
-                </p>
-            </section>
-
-            <!-- Rujukan -->
-            <section id="rujukan" class="space-y-6 pt-10 border-t border-borderPurple/30">
-                <h2 class="text-2xl font-bold">Daftar Rujukan</h2>
-                <ul class="text-sm text-gray-500 space-y-2 list-decimal ml-5">
-                    <li>Struktur Laporan New (Template Panduan Penulisan).</li>
-                    <li>Transkrip Wawancara Mahasiswa FIS Angkatan 2024 (Narasumber 1-4).</li>
-                    <li>UI Design Guidelines by Google Material Design 3.</li>
-                    <li>Nielsen, J. (1994). 10 Usability Heuristics for User Interface Design.</li>
-                </ul>
-            </section>
-
-        </main>
-    </div>
-
-    <footer class="border-t border-borderPurple/40 py-12 px-6 bg-darkBg">
-        <div class="max-w-7xl mx-auto text-center">
-            <p class="text-gray-500 text-sm">© 2024 Kelompok 7 — FIS Student Hub</p>
-        </div>
-    </footer>
-
-    <script>
-        lucide.createIcons();
-    </script>
+    <script>lucide.createIcons();</script>
 </body>
 </html>
