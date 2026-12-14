@@ -1,85 +1,1536 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FIS Student Hub | Laporan Desain</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laporan Projek Education - FIS Student Hub</title>
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = { theme: { extend: { colors: { accentPurple: '#8b5cf6', accentPink: '#d946ef', darkBg: '#0b0614' } } } }
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              darkBg: "#0b0614",
+              cardBg: "#130c24",
+              accentPurple: "#8b5cf6",
+              accentPink: "#d946ef",
+              borderPurple: "#2d1b4e",
+            },
+          },
+        },
+      };
     </script>
-</head>
-<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
+    <style>
+      :root {
+        --sec: #ffffff;
+        --bd: #e2e8f0;
+        --card: #f8fafc;
+        --tx: #334155;
+        --mut: #64748b;
+        --th: rgba(139, 92, 246, 0.1);
+        --thc: #a21caf;
+        --tdbd: #e2e8f0;
+        --chipbg: rgba(139, 92, 246, 0.12);
+        --chipt: #6d28d9;
+        --h3: #5b21b6;
+        --link: #1e40af;
+        --nf: #ffffff;
+        --nt: #1e293b;
+        --shadow: 0 10px 30px -12px rgba(88, 28, 135, 0.18);
+      }
+      .dark {
+        --sec: rgba(19, 12, 36, 0.55);
+        --bd: #2d1b4e;
+        --card: rgba(11, 6, 20, 0.55);
+        --tx: #d1d5db;
+        --mut: #9ca3af;
+        --th: rgba(139, 92, 246, 0.15);
+        --thc: #d946ef;
+        --tdbd: rgba(45, 27, 78, 0.6);
+        --chipbg: rgba(139, 92, 246, 0.2);
+        --chipt: #8b5cf6;
+        --h3: #a78bfa;
+        --link: #6f8fff;
+        --nf: #130c24;
+        --nt: #ffffff;
+        --shadow: none;
+      }
+      .bab {
+        background: var(--sec);
+        border: 1px solid var(--bd);
+        border-radius: 1.5rem;
+        padding: 1.5rem;
+        margin-bottom: 2.5rem;
+        box-shadow: var(--shadow);
+        scroll-margin-top: 7rem;
+      }
+      @media (min-width: 768px) {
+        .bab {
+          padding: 2.5rem;
+        }
+      }
+      .h2 {
+        position: relative;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.25;
+        padding-bottom: 1.25rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid var(--bd);
+      }
+      @media (min-width: 768px) {
+        .h2 {
+          font-size: 1.875rem;
+        }
+      }
+      .h2::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 4.5rem;
+        height: 3px;
+        border-radius: 3px;
+        background: linear-gradient(90deg, #8b5cf6, #d946ef);
+      }
+      .h3 {
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--h3);
+        margin-top: 3rem;
+        margin-bottom: 1rem;
+        padding-left: 0.75rem;
+        border-left: 3px solid #8b5cf6;
+      }
+      .p {
+        color: var(--tx);
+        line-height: 1.75;
+        margin-bottom: 1.25rem;
+      }
+      .card {
+        padding: 1.25rem;
+        background: var(--card);
+        border: 1px solid var(--bd);
+        border-radius: 1rem;
+      }
+      .tw {
+        overflow-x: auto;
+        border-radius: 1rem;
+        border: 1px solid var(--bd);
+        margin-bottom: 1.25rem;
+      }
+      .tw table {
+        width: 100%;
+        font-size: 0.875rem;
+        text-align: justify;
+        min-width: 640px;
+      }
+      .tw th {
+        background: var(--th);
+        color: var(--thc);
+        font-size: 0.75rem;
+        padding: 0.75rem 1rem;
+        font-weight: 600;
+      }
+      .tw td {
+        padding: 0.875rem 1rem;
+        border-top: 1px solid var(--tdbd);
+        color: var(--tx);
+        vertical-align: top;
+        line-height: 1.6;
+      }
+      .chip {
+        display: inline-block;
+        font-size: 11px;
+        padding: 0.125rem 0.5rem;
+        border-radius: 9999px;
+        background: var(--chipbg);
+        color: var(--chipt);
+        margin-right: 0.25rem;
+      }
+      .q {
+        font-size: 0.875rem;
+        font-style: italic;
+        color: var(--tx);
+        border-left: 2px solid #d946ef;
+        padding-left: 0.75rem;
+        margin: 0.75rem 0;
+      }
+      .ph {
+        padding: 1.5rem;
+        border: 1px dashed var(--bd);
+        border-radius: 1rem;
+        text-align: center;
+        font-size: 0.875rem;
+        color: var(--mut);
+        font-style: italic;
+      }
+      .li {
+        font-size: 0.875rem;
+        color: var(--mut);
+        list-style: disc;
+        margin-left: 1rem;
+        line-height: 1.6;
+      }
+      .li > * + * {
+        margin-top: 0.375rem;
+      }
+      .bab .grid {
+        margin-bottom: 1.5rem;
+      }
+      /* Rata kanan-kiri */
+      main,
+      aside,
+      footer p {
+        text-align: justify;
+        text-justify: inter-word;
+        hyphens: auto;
+      }
+      main th,
+      main td,
+      main figcaption {
+        text-align: justify;
+      }
+      main figcaption {
+        text-align-last: center;
+      }
+      main h1 {
+        text-align: left;
+        hyphens: manual;
+      }
+    </style>
 
-    <!-- Sticky Navigation -->
-    <nav class="sticky top-0 bg-white/95 backdrop-blur shadow-sm z-50 py-4 border-b border-slate-200">
-        <div class="max-w-5xl mx-auto px-6 flex overflow-x-auto gap-4 text-xs font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap">
-            <a href="#bab1" class="hover:text-accentPurple">1 Overview</a>
-            <a href="#bab2" class="hover:text-accentPurple">2 Background</a>
-            <a href="#bab3" class="hover:text-accentPurple">3 Research</a>
-            <a href="#bab4" class="hover:text-accentPurple">4 Solution</a>
-            <a href="#bab5" class="hover:text-accentPurple">5 Testing</a>
-            <a href="#penutup" class="hover:text-accentPurple">Penutup</a>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="bg-slate-50 dark:bg-darkBg text-slate-900 dark:text-white font-sans antialiased">
+    <nav
+      class="fixed top-0 left-0 w-full z-50 bg-white/80 dark:bg-darkBg/80 backdrop-blur-md border-b border-slate-200 dark:border-borderPurple/50"
+    >
+      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <a
+            href="index.html"
+            class="w-10 h-10 rounded-xl bg-gradient-to-tr from-accentPurple to-accentPink flex items-center justify-center font-bold text-lg shadow-lg shadow-accentPurple/30 text-white"
+            >K8</a
+          >
+          <span class="font-bold text-xl tracking-wide">Kelompok 8</span>
         </div>
+        <div class="flex items-center gap-6">
+          <a
+            href="index.html#work"
+            class="text-sm font-medium text-slate-700 dark:text-gray-300 hover:text-accentPink transition flex items-center gap-2"
+            ><i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali</a
+          >
+          <button
+            id="theme-toggle"
+            aria-label="Toggle Theme"
+            class="p-2.5 rounded-xl border border-slate-200 dark:border-borderPurple/60 bg-slate-100 dark:bg-cardBg text-slate-700 dark:text-gray-300 hover:text-accentPink dark:hover:text-accentPink hover:border-accentPurple transition flex items-center justify-center shadow-sm"
+          ></button>
+        </div>
+      </div>
     </nav>
 
-    <main class="max-w-4xl mx-auto px-6 py-16 space-y-24">
-        
-        <!-- Bab 1 -->
-        <section id="bab1">
-            <h1 class="text-4xl font-extrabold mb-6">Bab 1: Project Overview</h1>
-            <h3 class="font-bold text-lg mb-2">1.1 Gambaran Umum</h3>
-            <p class="mb-4">FIS Student Hub adalah platform web yang berfungsi sebagai pusat informasi jadwal, fasilitas, dan kanal aduan akademik untuk mahasiswa Pendidikan Sosiologi. Fitur utama mencakup Dasbor Jadwal Terpusat, Sistem Lapor Fasilitas, dan Pusat Pengumuman Akademik.</p>
-            
-            <h3 class="font-bold text-lg mb-2">1.2 Peta Fase UCD</h3>
-            <table class="w-full border-collapse border border-slate-200 mb-6 text-sm">
-                <thead><tr class="bg-slate-100"><th>Fase</th><th>Status</th><th>Luaran</th></tr></thead>
-                <tbody>
-                    <tr><td class="p-2 border">Empathize</td><td class="p-2 border">Selesai</td><td class="p-2 border">Transkrip Wawancara</td></tr>
-                    <tr><td class="p-2 border">Define</td><td class="p-2 border">Selesai</td><td class="p-2 border">POV, HMW, RQ</td></tr>
-                    <tr><td class="p-2 border">Ideate</td><td class="p-2 border">Selesai</td><td class="p-2 border">Wireframe/Sitemap</td></tr>
-                    <tr><td class="p-2 border">Prototype</td><td class="p-2 border">Selesai</td><td class="p-2 border">Figma Prototype</td></tr>
-                    <tr><td class="p-2 border">Testing</td><td class="p-2 border">Belum</td><td class="p-2 border">-</td></tr>
-                </tbody>
-            </table>
-        </section>
+    <div class="max-w-7xl mx-auto px-6 pt-32 pb-20 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <aside class="hidden lg:block lg:col-span-3">
+        <div
+          class="sticky top-28 p-6 bg-white dark:bg-cardBg/40 border border-slate-200 dark:border-borderPurple/50 rounded-2xl"
+        >
+          <h3 class="text-sm font-semibold text-accentPink mb-4">Daftar isi</h3>
+          <nav class="flex flex-col gap-3 text-sm text-slate-500 dark:text-gray-400">
+            <a href="#bab1" class="hover:text-accentPurple">Bab 1 · Project Overview</a>
+            <a href="#bab2" class="hover:text-accentPurple">Bab 2 · Background</a>
+            <a href="#bab3" class="hover:text-accentPurple">Bab 3 · Research</a>
+            <a href="#bab4" class="hover:text-accentPurple">Bab 4 · Solution</a>
+            <a href="#bab5" class="hover:text-accentPurple">Bab 5 · Testing</a>
+            <a href="#penutup" class="hover:text-accentPurple">Penutup · Future Impact</a>
+            <a href="#rujukan" class="hover:text-accentPurple">Rujukan</a>
+          </nav>
+        </div>
+      </aside>
 
-        <!-- Bab 2 -->
-        <section id="bab2">
-            <h2 class="text-3xl font-bold mb-6">Bab 2: Background</h2>
-            <p>Mahasiswa Pendidikan Sosiologi UM menghadapi tekanan akademik tinggi akibat beban tugas lapangan dan organisasi. Permasalahan dominan meliputi: ketidakpastian jam kuliah, bentrokan penggunaan ruang, akses Sipejar yang kurang transparan, serta ketiadaan kanal aduan fasilitas resmi.</p>
-            <h3 class="font-bold mt-4 mb-2">2.2 Tabel Kondisi Pengguna</h3>
-            <table class="w-full border-collapse border border-slate-200 text-sm">
-                <thead><tr class="bg-slate-100"><th>Pengguna</th><th>Kebiasaan</th><th>Masalah</th></tr></thead>
-                <tbody>
-                    <tr><td class="p-2 border">Mahasiswa</td><td class="p-2 border">Koordinasi via WA</td><td class="p-2 border">Informasi tercecer</td></tr>
-                    <tr><td class="p-2 border">Mahasiswa</td><td class="p-2 border">Turun Lapangan</td><td class="p-2 border">Waktu terbuang</td></tr>
-                </tbody>
-            </table>
-        </section>
-
-        <!-- Bab 3 -->
-        <section id="bab3">
-            <h2 class="text-3xl font-bold mb-6">Bab 3: Research</h2>
-            <p>Riset dilakukan via wawancara terhadap 4 narasumber mahasiswa Sosiologi angkatan 2024.</p>
-            <!-- [Isi: Placeholder untuk Affinity Diagram, Persona, POV/HMW/RQ] -->
-            <p class="mt-4 italic text-slate-500">Keterbatasan: Sampel terbatas pada satu prodi, potensi bias transkrip otomatis.</p>
-        </section>
-
-        <!-- Bab 4 -->
-        <section id="bab4">
-            <h2 class="text-3xl font-bold mb-6">Bab 4: Solution</h2>
-            <div class="bg-slate-200 h-64 flex items-center justify-center rounded-2xl mb-6">Galeri Mockup</div>
-            <div class="bg-white p-6 border rounded-2xl">
-                <h4 class="font-bold mb-2">Design System</h4>
-                <p>Warna Primer (#8b5cf6): Branding utama. Warna Sekunder (#d946ef): CTA/Interaksi.</p>
+      <main class="lg:col-span-9 min-w-0">
+        <header class="mb-12">
+          <!-- Box 1: logo dan penjelasan aplikasi -->
+          <div class="bab !mb-6">
+            <div class="flex items-center gap-4 mb-5">
+              <!-- Tempat logo: ganti file Foto/logo-ikon.png bila logo berubah -->
+              <div class="w-16 h-16 shrink-0 rounded-2xl overflow-hidden border border-slate-200 dark:border-borderPurple bg-white">
+                <img src="Foto/logo-ikon.png" alt="Logo FIS Student Hub" class="w-full h-full object-contain" />
+              </div>
+              <span class="text-2xl md:text-3xl font-bold !text-left">FIS Student Hub</span>
             </div>
-            <a href="https://www.figma.com/proto/38id0gT2QCih0hNJ7WqkzD/FIS-Student-Hub-%E2%80%94-UI-UX-Prototype?node-id=24-795&p=f" class="inline-block mt-4 bg-accentPurple text-white px-6 py-3 rounded-xl font-bold">Buka di Figma</a>
+            <p class="p !mb-0">
+              FIS Student Hub adalah aplikasi mobile untuk mahasiswa FIS UM: melihat jadwal dan ruang, melaporkan
+              fasilitas rusak lewat pindai QR, serta menyampaikan aspirasi akademik dan pengajuan UKT dalam satu tempat.
+            </p>
+          </div>
+
+          <!-- Box identitas -->
+          <div class="bab !mb-6">
+            <h2 class="h2">Identitas Proyek</h2>
+            <h3 class="h3 !mt-6 !mb-3">Perkuliahan</h3>
+            <dl>
+              <div class="grid sm:grid-cols-3 gap-1 sm:gap-4 py-3 border-t border-slate-200 dark:border-borderPurple/50 !mb-0">
+                <dt class="text-sm text-slate-500 dark:text-gray-400 !text-left">Mata Kuliah</dt>
+                <dd class="sm:col-span-2 text-sm font-semibold !text-left">Design UI / UX</dd>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-1 sm:gap-4 py-3 border-t border-slate-200 dark:border-borderPurple/50 !mb-0">
+                <dt class="text-sm text-slate-500 dark:text-gray-400 !text-left">Dosen Pengampu</dt>
+                <dd class="sm:col-span-2 text-sm font-semibold !text-left">Shofiyah Al Idrus, S.Pd., M.Pd.</dd>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-1 sm:gap-4 py-3 border-t border-slate-200 dark:border-borderPurple/50 !mb-0">
+                <dt class="text-sm text-slate-500 dark:text-gray-400 !text-left">Program Studi</dt>
+                <dd class="sm:col-span-2 text-sm font-semibold !text-left">S1 Pendidikan Teknik Informatika</dd>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-1 sm:gap-4 py-3 border-t border-slate-200 dark:border-borderPurple/50 !mb-0">
+                <dt class="text-sm text-slate-500 dark:text-gray-400 !text-left">Fakultas</dt>
+                <dd class="sm:col-span-2 text-sm font-semibold !text-left">Fakultas Teknik</dd>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-1 sm:gap-4 py-3 border-t border-slate-200 dark:border-borderPurple/50 !mb-0">
+                <dt class="text-sm text-slate-500 dark:text-gray-400 !text-left">Universitas</dt>
+                <dd class="sm:col-span-2 text-sm font-semibold !text-left">Universitas Negeri Malang</dd>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-1 sm:gap-4 py-3 border-t border-slate-200 dark:border-borderPurple/50 !mb-0">
+                <dt class="text-sm text-slate-500 dark:text-gray-400 !text-left">Semester</dt>
+                <dd class="sm:col-span-2 text-sm font-semibold !text-left">Gasal 2026/2027</dd>
+              </div>
+            </dl>
+            <h3 class="h3 !mt-6 !mb-3">Proyek</h3>
+            <dl>
+              <div class="grid sm:grid-cols-3 gap-1 sm:gap-4 py-3 border-t border-slate-200 dark:border-borderPurple/50 !mb-0">
+                <dt class="text-sm text-slate-500 dark:text-gray-400 !text-left">Objek Studi</dt>
+                <dd class="sm:col-span-2 text-sm font-semibold !text-left">Fakultas Ilmu Sosial (FIS), Universitas Negeri Malang</dd>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-1 sm:gap-4 py-3 border-t border-slate-200 dark:border-borderPurple/50 !mb-0">
+                <dt class="text-sm text-slate-500 dark:text-gray-400 !text-left">Metode</dt>
+                <dd class="sm:col-span-2 text-sm font-semibold !text-left">User-Centered Design (UCD)</dd>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-1 sm:gap-4 py-3 border-t border-slate-200 dark:border-borderPurple/50 !mb-0">
+                <dt class="text-sm text-slate-500 dark:text-gray-400 !text-left">Periode Pengerjaan</dt>
+                <dd class="sm:col-span-2 text-sm font-semibold !text-left"><span class="font-normal italic text-slate-500 dark:text-gray-400">9 Noovember - 14 Desember 2026</span></dd>
+              </div>
+            </dl>
+
+          <!-- Box 2: penjelasan laporan -->
+          <div class="bab !mb-0">
+            <span class="chip">Projek Education</span>
+          <h1 class="text-4xl md:text-5xl font-bold mt-4 mb-5">
+            FIS Student Hub: jadwal ruang, laporan fasilitas via QR, dan aspirasi akademik FIS UM
+          </h1>
+          <p class="p text-lg">
+            Laporan ini menjelaskan proses perancangan UI/UX FIS Student Hub dari awal sampai prototipe, mulai dari
+            wawancara dengan empat mahasiswa Pendidikan Sosiologi Fakultas Ilmu Sosial Universitas Negeri Malang,
+            pengolahan temuan menjadi masalah desain, hingga keputusan antarmuka yang diambil beserta alasannya. Setiap
+            bab mengikuti tahapan User-Centered Design sehingga pembaca dapat menelusuri bagaimana sebuah keluhan di
+            lapangan berubah menjadi sebuah fitur.
+          </p>
+          <div class="card !mb-0 border-accentPink/40 text-sm text-slate-700 dark:text-gray-300">
+            <b class="text-accentPink">Status:</b> riset dan perancangan selesai sampai prototipe. Usability testing
+            belum dilaksanakan (rencana ada di Bab 5).
+          </div>
+          </div>
+        </header>
+
+        <!-- BAB 1 -->
+        <section id="bab1" class="bab">
+          <h2 class="h2">Bab 1 · Project Overview</h2>
+          <p class="p">
+            Bab ini memberi gambaran menyeluruh tentang produk yang dirancang, mulai dari masalah yang ingin dijawab,
+            fitur yang ditawarkan, sampai bagaimana pengerjaannya dibagi di dalam tim. Pembaca yang hanya ingin memahami
+            hasil akhir proyek dapat berhenti di bab ini, sedangkan alasan di balik setiap keputusan desain dibahas pada
+            bab-bab berikutnya.
+          </p>
+          <h3 class="h3">1.1 Gambaran umum produk</h3>
+          <p class="p">
+            FIS Student Hub adalah aplikasi mobile untuk mahasiswa FIS UM yang masuk lewat SSO UM. Navigasi bawah
+            memiliki lima tab: Beranda, Jadwal, Pindai QR, Lapor, dan Aspirasi. Fitur inti:
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="card">
+              <b>F1 · Beranda info langsung</b>
+              <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">
+                Perubahan ruang, status parkir dan toilet, agenda hari ini, serta tenggat tugas dalam satu layar.
+              </p>
+            </div>
+            <div class="card">
+              <b>F2 · Jadwal dan ruang pengganti</b>
+              <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">
+                Ketersediaan ruang dan lab, kondisi fasilitas tiap ruang, dan klaim ruang untuk kelas pengganti.
+              </p>
+            </div>
+            <div class="card">
+              <b>F3 · Lapor fasilitas via QR</b>
+              <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">
+                Pindai QR ruangan, pilih kategori, lampirkan foto, lalu pantau tiket dalam 3 tahap.
+              </p>
+            </div>
+            <div class="card">
+              <b>F4 · Aspirasi dan layanan UKT</b>
+              <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">
+                Aduan akademik (bisa anonim) dan pengajuan penurunan UKT dengan status yang terlihat.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="h3">1.2 Peta fase UCD</h3>
+          <p class="p">
+            Tabel berikut menunjukkan sejauh mana setiap fase siklus UCD sudah dikerjakan beserta luaran konkretnya,
+            sehingga jelas mana yang sudah selesai dan mana yang masih berupa rencana, terutama pada tahap testing yang
+            belum dijalankan.
+          </p>
+          <div class="tw">
+            <table>
+              <tr>
+                <th>Fase</th>
+                <th>Status</th>
+                <th>Luaran</th>
+              </tr>
+              <tr>
+                <td>Empathize</td>
+                <td>Selesai</td>
+                <td>Wawancara 4 mahasiswa (9 pertanyaan terbuka yang sama)</td>
+              </tr>
+              <tr>
+                <td>Define</td>
+                <td>Selesai</td>
+                <td>Affinity diagram, persona, POV, HMW, Research Question</td>
+              </tr>
+              <tr>
+                <td>Ideate</td>
+                <td>Selesai</td>
+                <td>
+                  Sitemap, user flow, sketsa/low-fi
+                  <span class="text-slate-500 dark:text-gray-400">[Isi: sesuaikan dengan hasil tim]</span>
+                </td>
+              </tr>
+              <tr>
+                <td>Prototype</td>
+                <td>Selesai</td>
+                <td>
+                  Prototipe interaktif di Figma dengan 4 flow: Alur Lengkap, Cek dan Klaim Ruang Pengganti, Lapor
+                  Fasilitas QR, Aspirasi dan Layanan UKT
+                </td>
+              </tr>
+              <tr>
+                <td>Testing</td>
+                <td>Belum dilaksanakan</td>
+                <td>Protokol uji tersedia di Bab 5</td>
+              </tr>
+            </table>
+          </div>
+
+          <h3 class="h3">1.3 Durasi dan peran tim</h3>
+          <p class="p">
+            Pembagian peran di bawah disesuaikan dengan lingkup proyek ini, yaitu riset pengguna dan prototipe, beserta tanggung jawab tiap anggota.
+          </p>
+          <p class="p">
+            Durasi pengerjaan: <span class="text-slate-500 dark:text-gray-400">[Isi: tanggal mulai - selesai]</span>
+          </p>
+          <div class="tw">
+            <table>
+              <tr>
+                <th>Anggota</th>
+                <th>Peran</th>
+                <th>Tanggung jawab</th>
+              </tr>
+              <tr>
+                <td>M. Kharissah Ibnu Z.</td>
+                <td>Project Lead &amp; UX Researcher</td>
+                <td>Memimpin alur proyek, wawancara pengguna, dan merumuskan masalah desain</td>
+              </tr>
+              <tr>
+                <td>Javansa Ad'hatia A.</td>
+                <td>UI Designer &amp; Prototyper</td>
+                <td>Merancang antarmuka dan prototipe di Figma, serta menyusun halaman laporan</td>
+              </tr>
+              <tr>
+                <td>Habibullah Zamzami</td>
+                <td>UX Researcher</td>
+                <td>Wawancara pengguna, pengolahan data (affinity diagram dan persona)</td>
+              </tr>
+              <tr>
+                <td>Vijaypal Singh Brara</td>
+                <td>Information Architect</td>
+                <td>Menyusun sitemap, user flow, dan struktur konten aplikasi</td>
+              </tr>
+            </table>
+          </div>
+
+          <h3 class="h3">1.4 Tools</h3>
+          <p class="p">
+            Proses desain dan prototipe dikerjakan di Figma karena mendukung prototipe interaktif yang bisa dibagikan
+            lewat tautan dan diuji langsung oleh pengguna. Halaman laporan dan portofolio ini dibangun dengan HTML dan
+            Tailwind CSS, lalu di-hosting di Vercel agar dosen dan pembaca lain dapat mengaksesnya hanya dengan membuka
+            tautan, tanpa instalasi apa pun.
+          </p>
         </section>
 
-        <!-- Bab 5 & Penutup -->
-        <section id="bab5"><h2 class="text-3xl font-bold mb-4">Bab 5: Testing</h2><p>Belum dilaksanakan.</p></section>
-        <section id="penutup"><h2 class="text-3xl font-bold mb-4">Penutup</h2><p>Diharapkan FIS Student Hub menyederhanakan alur informasi akademik bagi mahasiswa Sosiologi.</p></section>
-    </main>
-</body>
+        <!-- BAB 2 -->
+        <section id="bab2" class="bab">
+          <h2 class="h2">Bab 2 · Background</h2>
+          <p class="p">
+            Bab ini merangkum akar masalah yang ditemukan pada tahap Empathize dan Define tanpa memuat hasil pengujian.
+            Tujuannya agar pembaca memahami mengapa produk ini perlu ada sebelum melihat bagaimana produk tersebut
+            dirancang.
+          </p>
+          <h3 class="h3">2.1 Latar belakang masalah</h3>
+          <p class="p">
+            Wawancara dengan mahasiswa Pendidikan Sosiologi angkatan 2024 (semester 5) menunjukkan masalah yang berulang
+            di keempat narasumber. Fasilitas kelas tidak nyaman: AC mati, proyektor tanpa remote, bangku tidak layak,
+            dan toilet yang jauh dari kelas. Informasi akademik tidak bisa diandalkan: jadwal bentrok, ruang dipakai
+            kelas lain, dan pengumuman datang mendadak. Ketika masalah muncul, mahasiswa belum mengenal kanal yang tepat, sehingga keluhan berhenti di obrolan dengan teman.
+          </p>
+          <p class="p">
+            Di sisi lain, tiga dari empat narasumber kuliah sambil bekerja dan satu aktif berorganisasi. Bagi mereka,
+            informasi yang terlambat atau tidak jelas berarti bentrok dengan pekerjaan dan kegiatan lain, bukan sekadar
+            ketidaknyamanan.
+          </p>
+
+          <p class="p">
+            Masalah-masalah di atas saling berkaitan. Ruang kelas yang tidak nyaman membuat mahasiswa ingin melapor,
+            tetapi karena kanal yang ada belum dikenal, keluhan itu tidak terdokumentasi. Perubahan jadwal dan ruang yang
+            datang mendadak diperparah oleh informasi yang tersebar di banyak kanal, sehingga satu persoalan kecil di
+            kelas dapat memengaruhi seluruh rangkaian kegiatan mahasiswa pada hari itu.
+          </p>
+          <h3 class="h3">2.2 Kondisi pengguna sebelum perancangan</h3>
+          <p class="p">
+            Tabel ini membandingkan kebutuhan mahasiswa dengan cara mereka memenuhinya saat ini, lalu menunjukkan dampak
+            yang muncul dari cara tersebut.
+          </p>
+          <div class="tw">
+            <table>
+              <tr>
+                <th>Kebutuhan</th>
+                <th>Kebiasaan sekarang</th>
+                <th>Dampak</th>
+              </tr>
+              <tr>
+                <td>Melapor fasilitas rusak</td>
+                <td>Menahan masalah, bercerita ke teman, atau langsung ke dosen/TU</td>
+                <td>Kerusakan bertahan berbulan-bulan; mahasiswa tidak tahu apakah laporannya sampai</td>
+              </tr>
+              <tr>
+                <td>Mengetahui jadwal dan ruang</td>
+                <td>Mengandalkan info dari teman atau PJ kelas</td>
+                <td>Kelas bentrok atau ruang terpakai kelas lain</td>
+              </tr>
+              <tr>
+                <td>Menerima pengumuman</td>
+                <td>Menunggu informasi yang datang tanpa pola</td>
+                <td>Informasi mendadak mengganggu pekerjaan dan kegiatan lain</td>
+              </tr>
+              <tr>
+                <td>Menyampaikan aduan akademik</td>
+                <td>Bercerita ke teman atau keluarga</td>
+                <td>Masalah tidak pernah masuk ke pihak yang berwenang</td>
+              </tr>
+            </table>
+          </div>
+
+          <h3 class="h3">2.3 Rumusan masalah desain</h3>
+          <p class="p">
+            Dari seluruh temuan di atas, masalah yang perlu dijawab oleh perancangan dirumuskan dalam satu pertanyaan
+            berikut.
+          </p>
+          <div class="card border-accentPurple/40">
+            <p class="text-slate-800 dark:text-gray-200 leading-relaxed">
+              Bagaimana merancang satu aplikasi yang membuat mahasiswa FIS mudah melaporkan fasilitas rusak, mengetahui
+              jadwal dan pengumuman terbaru tepat waktu, serta tahu ke mana aduan akademik harus disampaikan dan
+              bagaimana tindak lanjutnya?
+            </p>
+          </div>
+          <p class="p">
+            Rumusan ini sengaja mencakup tiga kebutuhan sekaligus, yaitu fasilitas, informasi, dan aduan, karena
+            ketiganya muncul di hampir semua wawancara dan akan lebih mudah dipakai mahasiswa bila berada dalam satu
+            aplikasi.
+          </p>
+        </section>
+
+        <!-- BAB 3 -->
+        <section id="bab3" class="bab">
+          <h2 class="h2">Bab 3 · Research (Empathize + Define)</h2>
+          <p class="p">
+            Bab ini menjelaskan bagaimana data dikumpulkan dari mahasiswa, bagaimana data tersebut dianalisis menjadi
+            tema, dan bagaimana tema itu dirumuskan menjadi pernyataan masalah yang menjadi dasar perancangan. Urutan
+            penyajiannya mengikuti alur kerja tim, yaitu wawancara, affinity diagram, hasil observasi, lalu POV, HMW,
+            dan research question.
+          </p>
+
+          <h3 class="h3">3.1 Pendekatan riset dan pengumpulan data</h3>
+          <p class="p">
+            <b>Primer:</b> wawancara semi-terstruktur dengan 4 mahasiswa Pendidikan Sosiologi angkatan 2024 (semester
+            5), dengan 9 pertanyaan terbuka yang sama: kendala belajar, adaptasi sistem, metode pengajaran, fasilitas,
+            sumber daya dan administrasi, lingkungan sosial, keseimbangan waktu, stres, tempat mengadu, dan harapan.
+            Rekaman ditranskripsi otomatis, lalu kutipan di bawah disunting ringan agar terbaca. <b>Sekunder:</b> penelusuran halaman resmi FIS dan UM, berita, dan jurnal (lihat bagian 3.2.1).
+            Tidak ada data kuantitatif.
+          </p>
+          <div class="card mb-6">
+            <h4 class="font-bold text-accentPink mb-4">Narasumber Perempuan</h4>
+            <div class="grid md:grid-cols-2 gap-4">
+            <div class="card">
+              <b>Resti</b>
+              <span class="text-xs text-slate-500 dark:text-gray-400">· angkatan 2024, kuliah sambil kerja</span>
+              <p class="q">“Informasi di UM ini sering mendadak, dan itu merugikan kita.”</p>
+              <ul class="li">
+                <li>Proyektor harus dinyalakan sambil naik kursi; remote jarang ada</li>
+                <li>Dosen prodi kurang karena banyak yang studi S3; komunikasi dosen kurang</li>
+                <li>Tidak punya tempat mengadu selain teman dan keluarga</li>
+              </ul>
+            </div>
+            <div class="card">
+              <b>Leilani Berqhi Lathifa</b>
+              <span class="text-xs text-slate-500 dark:text-gray-400">· angkatan 2024, kuliah sambil kerja</span>
+              <p class="q">“Ada yang diganti jamnya, misalkan sudah kelas kita tapi dipakai kelas lain.”</p>
+              <ul class="li">
+                <li>Parkir sering penuh; lab sempit</li>
+                <li>KKL hanya 2 SKS sehingga tidak turun lapangan</li>
+                <li>Bertanya ke TU dan berdiskusi dengan dosen saat ada kendala</li>
+              </ul>
+            </div>
+            </div>
+            <figure class="flex flex-col items-center gap-3 mt-2">
+              <button
+                type="button"
+                data-fotos="Foto/foto wawancara 1.jpeg"
+                aria-label="Dokumentasi wawancara Resti dan Leilani"
+                class="bukti relative w-full max-w-sm aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 dark:border-borderPurple bg-slate-100 dark:bg-cardBg hover:border-accentPurple transition"
+              >
+                <img alt="Dokumentasi wawancara Resti dan Leilani" class="w-full h-full object-cover" />
+                <span class="ph-foto absolute inset-0 items-center justify-center text-center text-xs px-3 italic text-slate-500 dark:text-gray-400" style="display: none"></span>
+                <span class="no-foto absolute bottom-2 right-2 text-[11px] px-2 py-0.5 rounded-full bg-black/60 text-white"></span>
+              </button>
+              <figcaption class="text-sm text-slate-500 dark:text-gray-400">Dokumentasi wawancara Resti dan Leilani</figcaption>
+            </figure>
+          </div>
+
+          <div class="card mb-6">
+            <h4 class="font-bold text-accentPink mb-4">Narasumber Laki-laki</h4>
+            <div class="grid md:grid-cols-2 gap-4">
+            <div class="card">
+              <b>Naufal Adi</b>
+              <span class="text-xs text-slate-500 dark:text-gray-400">· angkatan 2024, aktif berorganisasi</span>
+              <p class="q">“Banyak AC yang sudah mati, sedangkan ruang kelasnya panas.”</p>
+              <ul class="li">
+                <li>Rapat organisasi sering bentrok dengan tugas</li>
+                <li>SIPEJAR dan server sering bermasalah; tugas banyak dikumpul lewat WA ke PJ kelas</li>
+                <li>Bobot tugas tidak sesuai SKS; dosen sering tidak masuk</li>
+              </ul>
+            </div>
+            <div class="card">
+              <b>Naufal Muzaki Sami</b>
+              <span class="text-xs text-slate-500 dark:text-gray-400">· angkatan 2024, kuliah sambil kerja</span>
+              <p class="q">“Kita kadang kelas di lantai dua, kita harus ke toilet di lantai empat.”</p>
+              <ul class="li">
+                <li>Bangku dinilai tidak sepadan dengan biaya kuliah</li>
+                <li>Jadwal sering bentrok; informasi sulit dicari</li>
+                <li>Tidak tahu cara melapor masalah kampus; berharap keringanan UKT lebih mudah</li>
+              </ul>
+            </div>
+            </div>
+            <figure class="flex flex-col items-center gap-3 mt-2">
+              <button
+                type="button"
+                data-fotos="Foto/foto wawancara 2.jpeg"
+                aria-label="Dokumentasi wawancara Naufal Adi dan Naufal Muzaki Sami"
+                class="bukti relative w-full max-w-sm aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 dark:border-borderPurple bg-slate-100 dark:bg-cardBg hover:border-accentPurple transition"
+              >
+                <img alt="Dokumentasi wawancara Naufal Adi dan Naufal Muzaki Sami" class="w-full h-full object-cover" />
+                <span class="ph-foto absolute inset-0 items-center justify-center text-center text-xs px-3 italic text-slate-500 dark:text-gray-400" style="display: none"></span>
+                <span class="no-foto absolute bottom-2 right-2 text-[11px] px-2 py-0.5 rounded-full bg-black/60 text-white"></span>
+              </button>
+              <figcaption class="text-sm text-slate-500 dark:text-gray-400">Dokumentasi wawancara Naufal Adi dan Naufal Muzaki Sami</figcaption>
+            </figure>
+          </div>
+          <p class="p">
+            Keempat narasumber berasal dari program studi dan angkatan yang sama, sehingga keluhan mereka memberi
+            gambaran mendalam tentang satu kelompok pengguna, bukan gambaran umum seluruh fakultas. Meski begitu,
+            beberapa keluhan, seperti fasilitas ruang kelas dan informasi yang mendadak, disebut oleh hampir semua
+            narasumber, yang menjadi petunjuk awal bahwa masalah tersebut bersifat berulang dan tidak kebetulan.
+          </p>
+          <h3 class="h3">3.2 Analisis kanal yang ada sekarang</h3>
+          <p class="p">
+            Sebelum merancang sesuatu yang baru, tim memeriksa kanal yang sudah dipakai mahasiswa saat ini agar fitur
+            baru tidak menduplikasi hal yang sudah berjalan baik. Analisis ini memakai kanal yang disebut narasumber serta kanal resmi yang ditemukan lewat penelusuran data sekunder.
+          </p>
+          <div class="tw">
+            <table>
+              <tr>
+                <th>Kanal</th>
+                <th>Yang berjalan baik</th>
+                <th>Celah</th>
+                <th>Pembeda FIS Student Hub</th>
+              </tr>
+              <tr>
+                <td>WhatsApp / PJ kelas</td>
+                <td>Cepat dan sudah biasa dipakai (Naufal Adi)</td>
+                <td>Informasi tertimbun dan bergantung pada orang</td>
+                <td>Pengumuman terstruktur dengan notifikasi</td>
+              </tr>
+              <tr>
+                <td>SIPEJAR</td>
+                <td>Tetap dipakai untuk ujian dan tugas tertentu (Naufal Adi)</td>
+                <td>Server sering bermasalah (Naufal Adi)</td>
+                <td>Tidak menggantikan SIPEJAR; hanya merapikan jadwal dan informasi</td>
+              </tr>
+              <tr>
+                <td>TU dan dosen langsung</td>
+                <td>Bisa dijangkau saat kelas (Leilani)</td>
+                <td>Tidak ada pelacakan status; sebagian mahasiswa tidak tahu cara melapor (Muzaki Sami)</td>
+                <td>Pusat aduan dengan status dan panduan kanal</td>
+              </tr>
+            <tr>
+                <td><a href="https://layanan-fis.um.ac.id/" target="_blank" rel="noopener" class="underline hover:text-accentPink">Layanan FIS UM</a></td>
+                <td>Lapor kerusakan sarpras tanpa login, cek status dengan kode; ada juga peminjaman ruang</td>
+                <td>Tidak disebut satu pun narasumber; halaman layanan tidak menyebut pemindaian QR</td>
+                <td>Lokasi ruang terisi otomatis lewat QR dan status terlihat di aplikasi; sebaiknya terhubung ke layanan ini, bukan menggantikannya</td>
+              </tr>
+              <tr>
+                <td><a href="https://fis.um.ac.id/lapor/" target="_blank" rel="noopener" class="underline hover:text-accentPink">LAPOR!, WhatsApp layanan FIS, dan ULT UM</a></td>
+                <td>Kanal resmi untuk keluhan dan aspirasi; LAPOR! menyediakan opsi anonim</td>
+                <td>Tidak disebut satu pun narasumber</td>
+                <td>Satu pintu yang mengarahkan mahasiswa ke kanal yang tepat</td>
+              </tr>
+            </table>
+          </div>
+
+          <h3 class="h3">3.2.1 Data sekunder</h3>
+          <p class="p">Data berikut dikumpulkan lewat penelusuran daring pada 14 Desember 2026 untuk memeriksa temuan wawancara.</p>
+          <div class="tw">
+            <table>
+              <tr><th>Temuan</th><th>Arti untuk perancangan</th><th>Sumber</th></tr>
+              <tr>
+                <td>FIS sudah menyediakan lapor kerusakan sarpras, cek status laporan, dan peminjaman ruang.</td>
+                <td>F2 dan F3 bukan layanan baru. Nilai tambahnya ada pada kemudahan akses dan integrasi.</td>
+                <td><a href="https://layanan-fis.um.ac.id/" target="_blank" rel="noopener" class="underline hover:text-accentPink">Layanan FIS UM</a></td>
+              </tr>
+              <tr>
+                <td>UM memulai pembangunan Gedung Kuliah Bersama 3 (11 lantai, 78 ruang kelas, 16 laboratorium) pada 14 Oktober 2026, termasuk laboratorium untuk bidang sosial dan humaniora.</td>
+                <td>Kebutuhan ruang dan lab diakui kampus, tetapi gedung baru belum menyelesaikan keluhan saat ini.</td>
+                <td><a href="https://ketik.com/malang/pendidikan/sediakan-78-kelas-dan-16-lab-um-mulai-pembangunan-gkb-3-senilai-rp1875-m" target="_blank" rel="noopener" class="underline hover:text-accentPink">Ketik.com, 2026</a></td>
+              </tr>
+              <tr>
+                <td>Mahasiswa dari 10 fakultas UM berkonsolidasi pada 20 Oktober 2026 soal fasilitas, keamanan, dan hal lain. Keluhan FIS yang diberitakan menyangkut administrasi prodi Ilmu Hukum, bukan fasilitas.</td>
+                <td>Keluhan mahasiswa tidak hanya muncul pada narasumber kami, tetapi ini belum membuktikan kondisi fasilitas FIS.</td>
+                <td><a href="https://timesindonesia.co.id/pendidikan/613825/mahasiswa-um-satukan-keluhan-10-fakultas-desak-rektorat-benahi-fasilitas-dan-keamanan" target="_blank" rel="noopener" class="underline hover:text-accentPink">TIMES Indonesia, 2026</a></td>
+              </tr>
+              <tr>
+                <td>Pada semester gasal 2026/2027, penurunan UKT lewat SIAKAD yang tercantum di surat registrasi hanya untuk S1/D4 angkatan 2022 ke bawah dengan beban maksimal 6 SKS.</td>
+                <td>Narasumber angkatan 2024 tidak masuk kategori ini, sehingga layanan UKT pada F4 perlu menjelaskan syarat.</td>
+                <td><a href="https://fik.um.ac.id/wp-content/uploads/2026/06/Registrasi-Mahasiswa-Semester-Gasal-Tahun-Akademik-2026_2027.pdf" target="_blank" rel="noopener" class="underline hover:text-accentPink">Surat registrasi UM</a></td>
+              </tr>
+              <tr>
+                <td>Sistem pelaporan sarpras berbasis mobile dengan notifikasi mendapat skor uji penerimaan sekitar 4,45 dari 5 (109 responden, lingkungan SMA).</td>
+                <td>Mendukung penggunaan notifikasi status pada F3.</td>
+                <td><a href="https://jurnal.polinema.ac.id/index.php/jip/article/download/7328/5100/37613" target="_blank" rel="noopener" class="underline hover:text-accentPink">Dani &amp; Rismayana, 2025</a></td>
+              </tr>
+              <tr>
+                <td>Rancangan pelaporan fasilitas kampus berbasis web menetapkan prioritas dan batas waktu penanganan otomatis.</td>
+                <td>Ide lanjutan: tampilkan prioritas dan estimasi penanganan pada tiket.</td>
+                <td><a href="https://ejournal.itn.ac.id/jati/article/download/18380/9690/" target="_blank" rel="noopener" class="underline hover:text-accentPink">Widiatry dkk., 2026</a></td>
+              </tr>
+            </table>
+          </div>
+
+          <h3 class="h3">3.3 Persona (sintesis wawancara)</h3>
+          <div class="card">
+            <b>Rani (nama rekaan)</b>
+            <span class="text-xs text-slate-500 dark:text-gray-400"
+              >· mahasiswa Pendidikan Sosiologi semester 5, kuliah sambil kerja</span
+            >
+            <p class="text-sm text-slate-700 dark:text-gray-300 mt-2">
+              <b class="text-accentPink">Frustrasi:</b> ruang kelas tidak nyaman dan tidak tahu ke mana melapor; kabar
+              jadwal atau ruang berubah datang mendadak, padahal ia harus mengatur jam kerja.
+            </p>
+            <p class="text-sm text-slate-700 dark:text-gray-300 mt-1">
+              <b class="text-accentPink">Tujuan:</b> tahu jadwal dan ruang yang pasti, menyampaikan masalah dengan
+              cepat, dan melihat bahwa laporannya ditindaklanjuti.
+            </p>
+          </div>
+
+          <p class="p">
+            Persona ini merupakan gabungan pengalaman keempat narasumber dan dipakai sebagai pegangan ketika tim
+            memutuskan fitur mana yang diprioritaskan.
+          </p>
+          <h3 class="h3">3.4 Analisis data: affinity diagram</h3>
+          <p class="p">
+            Temuan dari empat wawancara dikelompokkan menjadi enam tema. Label nama menunjukkan narasumber yang menyebut tema
+            tersebut.
+          </p>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="card">
+              <b class="text-accentPurple">A · Fasilitas kelas</b>
+              <p class="my-2">
+                <span class="chip">Naufal Adi</span><span class="chip">Leilani</span><span class="chip">Resti</span
+                ><span class="chip">Muzaki Sami</span>
+              </p>
+              <p class="text-xs text-slate-500 dark:text-gray-400">
+                AC dan proyektor mati, remote hilang, bangku tidak layak, toilet jauh, lab sempit, parkir penuh
+              </p>
+            </div>
+            <div class="card">
+              <b class="text-accentPurple">B · Informasi dan jadwal</b>
+              <p class="my-2">
+                <span class="chip">Naufal Adi</span><span class="chip">Leilani</span><span class="chip">Resti</span
+                ><span class="chip">Muzaki Sami</span>
+              </p>
+              <p class="text-xs text-slate-500 dark:text-gray-400">
+                Jadwal bentrok, ruang dipakai kelas lain, info mendadak, SIPEJAR dan server bermasalah
+              </p>
+            </div>
+            <div class="card">
+              <b class="text-accentPurple">C · Kanal mengadu</b>
+              <p class="my-2"><span class="chip">Naufal Adi</span><span class="chip">Resti</span><span class="chip">Muzaki Sami</span></p>
+              <p class="text-xs text-slate-500 dark:text-gray-400">
+                Hanya bercerita ke teman atau keluarga; tidak tahu cara melapor
+              </p>
+            </div>
+            <div class="card">
+              <b class="text-accentPink">D · Beban akademik</b>
+              <p class="my-2">
+                <span class="chip">Naufal Adi</span><span class="chip">Leilani</span><span class="chip">Resti</span
+                ><span class="chip">Muzaki Sami</span>
+              </p>
+              <p class="text-xs text-slate-500 dark:text-gray-400">
+                Tugas melebihi bobot SKS, KKL tanpa lapangan, tugas terasa template, UTS/UAS menumpuk
+              </p>
+            </div>
+            <div class="card">
+              <b class="text-accentPink">E · Beban ganda dan burnout</b>
+              <p class="my-2">
+                <span class="chip">Naufal Adi</span><span class="chip">Leilani</span><span class="chip">Resti</span
+                ><span class="chip">Muzaki Sami</span>
+              </p>
+              <p class="text-xs text-slate-500 dark:text-gray-400">
+                Kuliah sambil kerja atau organisasi memicu stres dan sulit membagi waktu
+              </p>
+            </div>
+            <div class="card">
+              <b class="text-accentPink">F · Dosen dan komunikasi</b>
+              <p class="my-2"><span class="chip">Naufal Adi</span><span class="chip">Resti</span></p>
+              <p class="text-xs text-slate-500 dark:text-gray-400">
+                Dosen prodi kurang, sering tidak masuk, komunikasi kurang
+              </p>
+            </div>
+          </div>
+          <p class="p mt-4">
+            <b>Hasil observasi:</b> tema A, B, dan C disebut paling konsisten dan paling mungkin dijawab oleh produk
+            digital, sehingga menjadi fokus FIS Student Hub. Tema D, E, dan F lebih terkait kebijakan akademik dan
+            ditangani sebagian lewat pengumuman dan kanal aduan (lihat 4.1). Pengelompokan ini juga memperlihatkan bahwa
+            tiga tema pertama menyangkut kebutuhan harian yang konkret dan bisa dijawab dengan antarmuka, sedangkan tiga
+            tema terakhir berakar pada kebijakan akademik sehingga aplikasi hanya dapat berperan sebagai saluran
+            penyampaian aspirasi.
+          </p>
+
+          <h3 class="h3">3.5 Define: POV → HMW → Research Question</h3>
+          <p class="p">
+            Berdasarkan tema tersebut, tim merumuskan dua set pernyataan masalah. Setiap set dimulai dari POV yang
+            menggambarkan kebutuhan pengguna, dilanjutkan HMW yang mengubah kebutuhan itu menjadi tantangan desain, dan
+            ditutup dengan research question yang akan dijawab melalui pengujian.
+          </p>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="card border-accentPurple/40">
+              <b class="text-accentPink">Set 1 · Fasilitas dan aduan</b>
+              <p class="text-sm text-slate-700 dark:text-gray-300 mt-3">
+                <b>POV:</b> Mahasiswa FIS butuh cara jelas untuk melaporkan fasilitas rusak karena sekarang keluhan
+                berhenti di obrolan teman.
+              </p>
+              <p class="text-sm text-slate-700 dark:text-gray-300 mt-2">
+                <b>HMW:</b> Bagaimana kita membantu mahasiswa melaporkan kerusakan dan melihat tindak lanjutnya tanpa
+                bingung harus ke mana?
+              </p>
+              <p class="text-sm text-slate-700 dark:text-gray-300 mt-2">
+                <b>RQ:</b> Elemen apa pada alur pelaporan yang paling membuat mahasiswa mampu dan mau melapor?
+              </p>
+            </div>
+            <div class="card border-accentPurple/40">
+              <b class="text-accentPink">Set 2 · Informasi dan jadwal</b>
+              <p class="text-sm text-slate-700 dark:text-gray-300 mt-3">
+                <b>POV:</b> Mahasiswa yang membagi waktu dengan pekerjaan butuh jadwal dan pengumuman yang tepat waktu
+                karena perubahan sering datang mendadak.
+              </p>
+              <p class="text-sm text-slate-700 dark:text-gray-300 mt-2">
+                <b>HMW:</b> Bagaimana kita membantu mahasiswa mengetahui perubahan jadwal dan ruang sebelum bentrok
+                dengan kegiatan lain?
+              </p>
+              <p class="text-sm text-slate-700 dark:text-gray-300 mt-2">
+                <b>RQ:</b> Bentuk notifikasi dan tampilan jadwal seperti apa yang paling efektif mencegah mahasiswa
+                terlewat informasi?
+              </p>
+            </div>
+          </div>
+
+          <h3 class="h3">3.6 Keterlacakan: masalah → fitur</h3>
+          <p class="p">
+            Tabel keterlacakan berikut menunjukkan bahwa setiap fitur dalam prototipe berasal dari masalah yang disebut
+            langsung oleh narasumber, sehingga tidak ada fitur yang ditambahkan tanpa dasar data.
+          </p>
+          <div class="tw">
+            <table>
+              <tr>
+                <th>ID</th>
+                <th>Masalah</th>
+                <th>Sumber</th>
+                <th>Fitur dan mekanisme</th>
+              </tr>
+              <tr>
+                <td>M1</td>
+                <td>Kanal lapor fasilitas belum dikenal atau dipakai</td>
+                <td>Naufal Adi, Resti, Muzaki Sami</td>
+                <td>F3: pindai QR, pilih kategori, tiket dengan status 3 tahap</td>
+              </tr>
+              <tr>
+                <td>M2</td>
+                <td>Jadwal bentrok, ruang dipakai kelas lain</td>
+                <td>Leilani, Muzaki Sami</td>
+                <td>F2: status ruang dan klaim ruang untuk kelas pengganti</td>
+              </tr>
+              <tr>
+                <td>M3</td>
+                <td>Informasi mendadak dan tersebar</td>
+                <td>Naufal Adi, Resti, Muzaki Sami</td>
+                <td>F1: kartu perubahan ruang di Beranda dan notifikasi</td>
+              </tr>
+              <tr>
+                <td>M4</td>
+                <td>Parkir penuh dan toilet jauh tanpa informasi</td>
+                <td>Leilani, Muzaki Sami</td>
+                <td>F1: kartu status parkir dan toilet, lengkap dengan arahan alternatif</td>
+              </tr>
+              <tr>
+                <td>M5</td>
+                <td>Tidak tahu harus mengadu ke mana</td>
+                <td>Resti, Muzaki Sami</td>
+                <td>F4: saluran resmi aduan dan layanan UKT</td>
+              </tr>
+              <tr>
+                <td>M6</td>
+                <td>Beban tugas melebihi SKS, dosen berhalangan, kesulitan UKT, kendala bahasa</td>
+                <td>Naufal Adi, Leilani, Resti, Muzaki Sami</td>
+                <td>F4: kategori aduan Beban Tugas vs SKS, Dosen Berhalangan, Penurunan UKT, Adaptasi Bahasa</td>
+              </tr>
+            </table>
+          </div>
+
+          <h3 class="h3">3.7 Keterbatasan data</h3>
+          <p class="p">Temuan riset ini perlu dibaca dengan memperhatikan beberapa keterbatasan berikut.</p>
+          <ul class="li">
+            <li>
+              Hanya 4 narasumber dari satu prodi (Pendidikan Sosiologi), sehingga temuan tidak digeneralisasi ke seluruh
+              FIS.
+            </li>
+            <li>Transkrip dibuat otomatis; beberapa istilah tidak jelas dan perlu dicek ulang ke rekaman.</li>
+            <li>Persona adalah sintesis, bukan satu orang nyata.</li>
+          </ul>
+        </section>
+
+        <!-- BAB 4 -->
+        <section id="bab4" class="bab">
+          <h2 class="h2">Bab 4 · Solution (Ideate + Prototype)</h2>
+          <p class="p">
+            Bab ini menjelaskan bagaimana temuan riset diterjemahkan menjadi rancangan antarmuka, mulai dari keputusan
+            tentang apa yang dibuat dan tidak dibuat, daftar layar prototipe, sistem visual, struktur navigasi, sampai
+            alur pengguna. Setiap keputusan dihubungkan kembali ke masalah yang melatarbelakanginya.
+          </p>
+
+          <h3 class="h3">4.1 Hal yang sengaja tidak dibuat</h3>
+          <p class="p">
+            Merancang berarti juga memilih apa yang tidak dikerjakan. Tiga hal berikut sengaja dikeluarkan dari lingkup
+            supaya produk tetap fokus pada masalah yang paling bisa dijawab oleh antarmuka digital.
+          </p>
+          <div class="tw">
+            <table>
+              <tr>
+                <th>Tidak dibuat</th>
+                <th>Alasan</th>
+              </tr>
+              <tr>
+                <td>Pengganti SIPEJAR</td>
+                <td>
+                  Hanya satu narasumber (Naufal Adi) yang menyebut gangguan server; membangun ulang sistem akademik di luar
+                  lingkup.
+                </td>
+              </tr>
+              <tr>
+                <td>Perubahan kebijakan SKS, penilaian, atau keputusan UKT</td>
+                <td>
+                  Aplikasi hanya menyalurkan aduan dan berkas ke prodi atau TU; keputusan tetap di pihak berwenang.
+                </td>
+              </tr>
+              <tr>
+                <td>Fitur konseling atau kesehatan mental</td>
+                <td>
+                  Burnout (tema E) muncul di semua wawancara, tetapi pertanyaan riset belum menggalinya cukup dalam.
+                </td>
+              </tr>
+            </table>
+          </div>
+
+          <h3 class="h3">4.2 Sketsa, mockup, dan daftar layar</h3>
+          <p class="p">
+            Sketsa dan mockup menunjukkan bagaimana ide awal berkembang menjadi tampilan akhir, sedangkan tabel di
+            bawahnya merangkum layar-layar utama di prototipe beserta fitur yang dilayaninya.
+          </p>
+          <div class="tw">
+            <table>
+              <tr>
+                <th>Layar</th>
+                <th>Isi</th>
+                <th>Fitur</th>
+              </tr>
+              <tr>
+                <td>Masuk</td>
+                <td>Halaman login SSO UM dan tautan Informasi Layanan TU dan UKT</td>
+                <td>Akses</td>
+              </tr>
+              <tr>
+                <td>Beranda</td>
+                <td>Kartu perubahan ruang, status parkir dan toilet, agenda hari ini, tenggat tugas</td>
+                <td>F1</td>
+              </tr>
+              <tr>
+                <td>Jadwal dan Ruang</td>
+                <td>Tab Jadwal, Ruang dan Lab, Deadline; filter lantai</td>
+                <td>F2</td>
+              </tr>
+              <tr>
+                <td>Detail Ruang</td>
+                <td>Kondisi AC, proyektor, bangku, toilet terdekat; form kelas pengganti</td>
+                <td>F2</td>
+              </tr>
+              <tr>
+                <td>Pindai QR</td>
+                <td>Kamera atau kode manual untuk menentukan ruangan</td>
+                <td>F3</td>
+              </tr>
+              <tr>
+                <td>Lapor Fasilitas</td>
+                <td>Lokasi otomatis, kategori, lampiran, dampak perkuliahan</td>
+                <td>F3</td>
+              </tr>
+              <tr>
+                <td>Laporan dan Tiket</td>
+                <td>Status penanganan fasilitas oleh Sarpras dan TU</td>
+                <td>F3</td>
+              </tr>
+              <tr>
+                <td>Aspirasi dan Layanan</td>
+                <td>Penurunan UKT dan aduan akademik, opsi anonim</td>
+                <td>F4</td>
+              </tr>
+            </table>
+          </div>
+
+          <h3 class="h3">4.3 Design system</h3>
+          <p class="p">
+            Design system menjaga agar seluruh layar terasa konsisten dan mudah dikenali. Warna primer dipakai hanya
+            untuk aksi utama agar pengguna cepat menemukan langkah berikutnya, sedangkan status selalu ditampilkan
+            dengan titik warna dan label teks agar maknanya tidak bergantung pada warna semata.
+          </p>
+          <p class="p text-sm text-slate-500 dark:text-gray-400">
+            Kode warna diperkirakan dari tangkapan layar prototipe.
+            <span class="text-accentPink">[Cocokkan dengan nilai eksak di Figma, dan isi nama font.]</span>
+          </p>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="card">
+              <b>Warna</b>
+              <div class="flex flex-wrap gap-4 mt-3">
+                <div>
+                  <div class="w-16 h-16 rounded-xl" style="background: #1e40af"></div>
+                  <p class="text-xs mt-1 font-semibold">Primer</p>
+                  <p class="text-xs text-slate-500 dark:text-gray-400">#1E40AF</p>
+                </div>
+                <div>
+                  <div
+                    class="w-16 h-16 rounded-xl border border-slate-200 dark:border-borderPurple"
+                    style="background: #111827"
+                  ></div>
+                  <p class="text-xs mt-1 font-semibold">Sekunder</p>
+                  <p class="text-xs text-slate-500 dark:text-gray-400">#111827</p>
+                </div>
+                <div>
+                  <div class="w-16 h-16 rounded-xl" style="background: #f5f6f8"></div>
+                  <p class="text-xs mt-1 font-semibold">Latar</p>
+                  <p class="text-xs text-slate-500 dark:text-gray-400">#F5F6F8</p>
+                </div>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-gray-400 mt-3">
+                <b class="text-slate-700 dark:text-gray-300">Primer:</b> biru untuk aksi utama dan tautan.
+                <b class="text-slate-700 dark:text-gray-300">Sekunder:</b> navy gelap untuk tab Pindai QR, chip
+                terpilih, dan layar pindai.
+              </p>
+              <p class="text-xs text-slate-500 dark:text-gray-400 mt-2">
+                <b class="text-slate-700 dark:text-gray-300">Status:</b> hijau #10B981 (Kosong, Selesai), oranye #F59E0B
+                (Diproses, Kendala), merah #EF4444 (Terpakai, Penuh). Selalu berupa titik warna plus label teks.
+              </p>
+            </div>
+            <div class="card">
+              <b>Tombol</b>
+              <div class="flex flex-wrap gap-3 mt-3">
+                <button class="px-4 py-2 rounded-lg text-sm font-semibold" style="background: #1e40af; color: #fff">
+                  Kirim Laporan</button
+                ><button class="px-4 py-2 rounded-lg text-sm font-semibold" style="background: #e8ecf2; color: #111827">
+                  Layanan &amp; UKT</button
+                ><span class="px-2 py-2 text-sm font-semibold" style="color: var(--link)">Lihat detail ruang</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-gray-400 mt-3">
+                <b class="text-slate-700 dark:text-gray-300">Primer:</b> isi biru, satu per layar (mis. Kirim Laporan).
+                <b class="text-slate-700 dark:text-gray-300">Sekunder:</b> isi abu muda untuk aksi pendamping.
+                <b class="text-slate-700 dark:text-gray-300">Tautan:</b> teks biru.
+              </p>
+              <p class="text-xs text-slate-500 dark:text-gray-400 mt-2">
+                <b class="text-slate-700 dark:text-gray-300">Tipografi:</b> sans-serif geometris, judul layar tebal.
+                <b class="text-slate-700 dark:text-gray-300">Ikon:</b> garis (outline), selalu berpasangan dengan label
+                di navigasi bawah.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="h3">4.4 Sitemap (draf)</h3>
+          <p class="p">
+            Sitemap berikut memperlihatkan hierarki halaman dengan nama produk di puncak, lalu enam halaman utama
+            beserta turunannya. Lima di antaranya muncul sebagai tab pada navigasi bawah supaya mahasiswa dapat
+            berpindah layanan dengan satu sentuhan.
+          </p>
+          <div class="overflow-x-auto">
+            <div class="min-w-[640px] text-sm">
+              <div
+                class="inline-block px-5 py-2 rounded-xl bg-gradient-to-r from-accentPurple to-accentPink font-semibold text-white"
+              >
+                FIS Student Hub
+              </div>
+              <div class="h-5 border-l border-slate-200 dark:border-borderPurple w-0 mx-auto"></div>
+              <div class="grid grid-cols-6 gap-2 text-xs">
+                <div class="card !p-3">
+                  <b>Masuk</b>
+                  <p class="text-slate-500 dark:text-gray-400 mt-1">SSO UM · Info TU &amp; UKT</p>
+                </div>
+                <div class="card !p-3">
+                  <b>Beranda</b>
+                  <p class="text-slate-500 dark:text-gray-400 mt-1">Detail ruang</p>
+                </div>
+                <div class="card !p-3">
+                  <b>Jadwal &amp; Ruang</b>
+                  <p class="text-slate-500 dark:text-gray-400 mt-1">
+                    Jadwal · Ruang &amp; Lab · Deadline → Detail ruang → Klaim ruang
+                  </p>
+                </div>
+                <div class="card !p-3">
+                  <b>Pindai QR</b>
+                  <p class="text-slate-500 dark:text-gray-400 mt-1">Kode manual → Lapor Fasilitas</p>
+                </div>
+                <div class="card !p-3">
+                  <b>Laporan &amp; Tiket</b>
+                  <p class="text-slate-500 dark:text-gray-400 mt-1">Fasilitas · Aspirasi &amp; UKT</p>
+                </div>
+                <div class="card !p-3">
+                  <b>Aspirasi</b>
+                  <p class="text-slate-500 dark:text-gray-400 mt-1">Penurunan UKT · Aduan akademik</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="h3">4.5 User flow</h3>
+          <p class="p text-sm text-slate-500 dark:text-gray-400">
+            Prototipe punya tiga flow. Diagram di bawah adalah Alur 2 (Lapor Fasilitas QR) beserta autentikasi.
+            Komponen: Start/End (oval), Page (kotak), Decision (belah ketupat), Interaction (kotak bulat putus-putus).
+            Decision yang gagal kembali ke langkah sebelumnya (look back).
+          </p>
+          <div class="overflow-x-auto card mb-4"><div id="flow" class="min-w-[1480px]"></div></div>
+          <div class="tw">
+            <table>
+              <tr>
+                <th>Flow</th>
+                <th>Langkah utama</th>
+              </tr>
+              <tr>
+                <td>Alur 1: Cek dan Klaim Ruang Pengganti</td>
+                <td>Beranda atau Jadwal → Ruang dan Lab → Detail Ruang → Konfirmasi Pakai Ruang</td>
+              </tr>
+              <tr>
+                <td>Alur 2: Lapor Fasilitas QR</td>
+                <td>Lihat diagram di atas</td>
+              </tr>
+              <tr>
+                <td>Alur 3: Aspirasi dan Layanan UKT</td>
+                <td>Aspirasi → pilih UKT atau kategori aduan → Kirim ke Prodi/TU → pantau di Laporan dan Tiket</td>
+              </tr>
+            </table>
+          </div>
+
+          <h3 class="h3">4.6 Iterasi</h3>
+          <div class="ph">Belum Tersedia</div>
+
+          <h3 class="h3">4.7 Prototipe</h3>
+          <p class="p text-sm text-slate-500 dark:text-gray-400">
+            Prototipe dapat dijalankan langsung di halaman ini atau dibuka di Figma untuk tampilan layar penuh. Pilih
+            salah satu dari empat flow lewat panel Flows di dalam prototipe untuk melihat alur yang ingin dicoba.
+          </p>
+          <div
+            class="w-full h-[560px] rounded-3xl overflow-hidden border border-slate-200 dark:border-borderPurple bg-black"
+          >
+            <iframe
+              class="w-full h-full"
+              title="Prototipe FIS Student Hub"
+              allowfullscreen
+              src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2F38id0gT2QCih0hNJ7WqkzD%2FFIS-Student-Hub-%25E2%2580%2594-UI-UX-Prototype%3Fnode-id%3D9-340%26p%3Df%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26starting-point-node-id%3D9%253A340%26page-id%3D2%253A203"
+            ></iframe>
+          </div>
+          <div class="flex justify-center mt-5">
+            <a
+              href="https://www.figma.com/proto/38id0gT2QCih0hNJ7WqkzD/FIS-Student-Hub-%E2%80%94-UI-UX-Prototype?node-id=9-340&p=f&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=9%3A340&page-id=2%3A203"
+              target="_blank"
+              rel="noopener"
+              class="bg-gradient-to-r from-accentPurple to-accentPink px-6 py-3 rounded-2xl font-semibold flex items-center gap-2 hover:scale-105 transition text-white"
+              >Buka di Figma <i data-lucide="external-link" class="w-4 h-4"></i
+            ></a>
+          </div>
+        </section>
+
+        <!-- BAB 5 -->
+        <section id="bab5" class="bab">
+          <h2 class="h2">Bab 5 · Testing</h2>
+          <p class="p">
+            Bab ini berisi rencana pengujian usability. Pengujian belum dijalankan, sehingga bagian ini menjelaskan
+            bagaimana pengujian akan dilakukan, siapa pesertanya, tugas apa yang diberikan, dan ukuran apa yang dipakai
+            untuk menilai keberhasilan prototipe.
+          </p>
+          <div class="card border-accentPink/40 mb-6">
+            <b class="text-accentPink">Belum dilaksanakan.</b>
+            <span class="text-sm text-slate-700 dark:text-gray-300"
+              >Bagian di bawah adalah rencana uji. Hasil dan iterasi akan diisi setelah testing.</span
+            >
+          </div>
+          <p class="p">
+            <b>Tujuan:</b> mengukur apakah mahasiswa FIS dapat melapor fasilitas dan menemukan jadwal atau pengumuman
+            terbaru tanpa bantuan fasilitator. <b>Peserta:</b> rencana 5 mahasiswa FIS
+            <span class="text-slate-500 dark:text-gray-400">[Isi: jumlah akhir]</span>, dengan metode think-aloud.
+          </p>
+          <div class="tw">
+            <table>
+              <tr>
+                <th>Kode</th>
+                <th>Skenario (dibacakan tanpa menyebut label tombol)</th>
+                <th>Keberhasilan</th>
+              </tr>
+              <tr>
+                <td>SK-01</td>
+                <td>
+                  “Proyektor di kelas Anda tidak punya remote. Sampaikan masalah itu ke pihak fakultas dan cari tahu
+                  sejauh mana penanganannya.”
+                </td>
+                <td>Laporan terkirim dan peserta menemukan status tiketnya</td>
+              </tr>
+              <tr>
+                <td>SK-02</td>
+                <td>
+                  “Ruang kuliah Anda sedang diperbaiki dan dosen sudah menunggu. Cari ruang kosong yang layak dan
+                  pastikan kelas Anda boleh memakainya.”
+                </td>
+                <td>Peserta memilih ruang kosong dan mengonfirmasi pemakaian</td>
+              </tr>
+              <tr>
+                <td>SK-03</td>
+                <td>
+                  “Tugas di satu mata kuliah terasa jauh lebih berat dari bobot SKS-nya dan Anda ingin menyampaikannya
+                  tanpa disebut nama. Lakukan itu.”
+                </td>
+                <td>Aduan terkirim dengan opsi anonim aktif</td>
+              </tr>
+            </table>
+          </div>
+          <div class="tw">
+            <table>
+              <tr>
+                <th>Metrik</th>
+                <th>Instrumen</th>
+                <th>Target rencana</th>
+              </tr>
+              <tr>
+                <td>Task completion</td>
+                <td>Berhasil/gagal per skenario</td>
+                <td>Minimal 80% selesai mandiri</td>
+              </tr>
+              <tr>
+                <td>Waktu per tugas</td>
+                <td>Pencatatan waktu</td>
+                <td><span class="text-slate-500 dark:text-gray-400">[Isi setelah uji awal]</span></td>
+              </tr>
+              <tr>
+                <td>Kemudahan tugas</td>
+                <td>Single Ease Question (skala 7)</td>
+                <td>Rata-rata di atas 5,5</td>
+              </tr>
+              <tr>
+                <td>Kepuasan keseluruhan</td>
+                <td>System Usability Scale (SUS)</td>
+                <td>Skor 68 atau lebih</td>
+              </tr>
+            </table>
+          </div>
+          <h3 class="h3">Hasil dan iterasi</h3>
+          <div class="ph">Belum Tersedia</div>
+        </section>
+
+        <!-- PENUTUP -->
+        <section id="penutup" class="bab">
+          <h2 class="h2">Penutup · Future Impact</h2>
+          <p class="p">
+            Penutup ini merangkum dampak yang diharapkan dari FIS Student Hub apabila dikembangkan lebih lanjut. Dampak
+            yang disebutkan dibatasi pada hal yang memang dapat dilakukan oleh fitur-fiturnya, bukan klaim yang
+            melampaui fungsi produk.
+          </p>
+          <div class="grid sm:grid-cols-3 gap-4 mb-6">
+            <div class="card">
+              <b>Bagi mahasiswa</b>
+              <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">
+                Dengan F1 dan F2, perubahan ruang dan jadwal terlihat langsung sehingga lebih mudah menyesuaikan dengan
+                pekerjaan dan organisasi.
+              </p>
+            </div>
+            <div class="card">
+              <b>Bagi fakultas</b>
+              <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">
+                Dengan F3 dan F4, laporan kerusakan dan aduan tercatat dan terlacak, sehingga prioritas perbaikan lebih
+                jelas.
+              </p>
+            </div>
+            <div class="card">
+              <b>Pengembangan lanjut</b>
+              <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">
+                Perluasan ke prodi FIS lain dan integrasi dengan sistem jadwal resmi, setelah usability testing selesai.
+              </p>
+            </div>
+          </div>
+          <p class="p">
+            Secara keseluruhan, FIS Student Hub berangkat dari keluhan sehari-hari yang konkret, yaitu ruang kelas yang
+            tidak nyaman, informasi yang datang mendadak, dan tempat mengadu yang belum diketahui mahasiswa. Dengan menyatukan
+            ketiganya dalam satu aplikasi, produk ini berupaya membuat pengalaman kuliah di FIS lebih terprediksi bagi
+            mahasiswa, sekaligus memberi fakultas data yang lebih rapi untuk menentukan prioritas perbaikan.
+          </p>
+          <p class="p">
+            <b>Batasan:</b> keberhasilan F3 dan F4 bergantung pada kesediaan pihak fakultas menindaklanjuti laporan.
+            Tanpa itu, aplikasi hanya menjadi tempat mencatat keluhan.
+          </p>
+        </section>
+
+        <!-- RUJUKAN -->
+        <section id="rujukan" class="bab">
+          <h2 class="h2">Rujukan</h2>
+          <ol class="text-sm text-slate-500 dark:text-gray-400 space-y-2 list-decimal ml-5">
+            <li>Transkrip wawancara 4 mahasiswa Pendidikan Sosiologi FIS angkatan 2024 (dokumen internal tim).</li>
+            <li>Dani, R. E. K., &amp; Rismayana, A. H. (2025). Sistem pelaporan kerusakan sarana prasarana berbasis mobile secara realtime dengan notifikasi. <i>Jurnal Informatika Polinema</i>, 12(2). <a href="https://jurnal.polinema.ac.id/index.php/jip/article/download/7328/5100/37613" target="_blank" rel="noopener" class="underline hover:text-accentPink">Tautan</a></li>
+            <li>Widiatry, dkk. (2026). Perancangan sistem pelaporan kerusakan fasilitas kampus berbasis web dengan penentuan prioritas dan SLA otomatis. <i>JATI</i>, 10(3), 5500–5510. <a href="https://ejournal.itn.ac.id/jati/article/download/18380/9690/" target="_blank" rel="noopener" class="underline hover:text-accentPink">Tautan</a></li>
+            <li>FIS UM. Layanan FIS dan kanal Lapor. Diakses 14 Desember 2026. <a href="https://layanan-fis.um.ac.id/" target="_blank" rel="noopener" class="underline hover:text-accentPink">Layanan</a>, <a href="https://fis.um.ac.id/lapor/" target="_blank" rel="noopener" class="underline hover:text-accentPink">Lapor</a></li>
+            <li>Ketik.com. (2026). UM mulai pembangunan GKB 3. <a href="https://ketik.com/malang/pendidikan/sediakan-78-kelas-dan-16-lab-um-mulai-pembangunan-gkb-3-senilai-rp1875-m" target="_blank" rel="noopener" class="underline hover:text-accentPink">Tautan</a></li>
+            <li>TIMES Indonesia. (2026). Mahasiswa UM satukan keluhan 10 fakultas. <a href="https://timesindonesia.co.id/pendidikan/613825/mahasiswa-um-satukan-keluhan-10-fakultas-desak-rektorat-benahi-fasilitas-dan-keamanan" target="_blank" rel="noopener" class="underline hover:text-accentPink">Tautan</a></li>
+            <li>Universitas Negeri Malang. (2026). Registrasi mahasiswa semester gasal 2026/2027. <a href="https://fik.um.ac.id/wp-content/uploads/2026/06/Registrasi-Mahasiswa-Semester-Gasal-Tahun-Akademik-2026_2027.pdf" target="_blank" rel="noopener" class="underline hover:text-accentPink">Tautan</a></li>
+            <li>Struktur Laporan UCD (panduan penulisan laporan mata kuliah Desain UI/UX).</li>
+          </ol>
+        </section>
+      </main>
+    </div>
+
+    <footer
+      class="border-t border-slate-200 dark:border-borderPurple/40 py-10 px-6 text-center text-slate-500 dark:text-gray-500 text-sm"
+    >
+      © 2026 Kelompok 8 · FIS Student Hub
+    </footer>
+
+    <script>
+      // Foto bukti: untuk menambah foto, pisahkan nama file dengan tanda | di data-fotos
+      document.querySelectorAll(".bukti").forEach(function (box) {
+        var fotos = box.dataset.fotos.split("|"),
+          k = 0,
+          img = box.querySelector("img"),
+          ph = box.querySelector(".ph-foto"),
+          no = box.querySelector(".no-foto");
+        function show() {
+          ph.style.display = "none";
+          img.style.display = "block";
+          img.src = fotos[k];
+          no.textContent = k + 1 + " / " + fotos.length;
+          no.style.display = fotos.length > 1 ? "" : "none";
+        }
+        img.onerror = function () {
+          img.style.display = "none";
+          ph.style.display = "flex";
+          ph.textContent = "[Letakkan foto: " + fotos[k] + "]";
+        };
+        box.addEventListener("click", function () {
+          k = (k + 1) % fotos.length;
+          show();
+        });
+        show();
+      });
+      var btn = document.getElementById("theme-toggle");
+      function setTheme(d) {
+        document.documentElement.classList.toggle("dark", d);
+        try {
+          localStorage.setItem("theme", d ? "dark" : "light");
+        } catch (e) {}
+        btn.innerHTML = '<i data-lucide="' + (d ? "sun" : "moon") + '" class="w-4 h-4"></i>';
+        lucide.createIcons();
+      }
+      setTheme(document.documentElement.classList.contains("dark"));
+      btn.addEventListener("click", function () {
+        setTheme(!document.documentElement.classList.contains("dark"));
+      });
+      // User flow (komponen: start/end, page, decision, interaction)
+      (function () {
+        var N = [
+          ["s", "Mulai"],
+          ["p", "Masuk SSO UM"],
+          ["d", "Berhasil masuk?"],
+          ["p", "Beranda"],
+          ["i", "Pindai QR"],
+          ["d", "QR terdeteksi?"],
+          ["p", "Form laporan"],
+          ["d", "Data lengkap?"],
+          ["i", "Kirim laporan"],
+          ["p", "Laporan dan Tiket"],
+          ["e", "Selesai"],
+        ];
+        var C = "#8b5cf6",
+          F = "var(--nf)",
+          cy = 80,
+          o =
+            '<svg viewBox="0 0 1500 170" class="w-full" font-family="sans-serif" font-size="12"><defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d946ef"/></marker></defs>';
+        function cx(i) {
+          return 70 + i * 135;
+        }
+        function ln(x1, y1, x2, y2, t) {
+          o +=
+            '<path d="M' +
+            x1 +
+            " " +
+            y1 +
+            "L" +
+            x2 +
+            " " +
+            y2 +
+            '" stroke="#d946ef" stroke-width="1.5" fill="none" marker-end="url(#a)"/>';
+          if (t)
+            o +=
+              '<text x="' +
+              (x1 + x2) / 2 +
+              '" y="' +
+              (y1 - 6) +
+              '" fill="#d946ef" text-anchor="middle" font-size="11">' +
+              t +
+              "</text>";
+        }
+        N.forEach(function (n, i) {
+          var tc = n[0] == "s" || n[0] == "e" ? "#fff" : "var(--nt)";
+          var x = cx(i),
+            s;
+          if (n[0] == "s" || n[0] == "e")
+            s = '<ellipse cx="' + x + '" cy="' + cy + '" rx="44" ry="22" fill="' + C + '"/>';
+          else if (n[0] == "d")
+            s =
+              '<polygon points="' +
+              (x - 55) +
+              "," +
+              cy +
+              " " +
+              x +
+              "," +
+              (cy - 36) +
+              " " +
+              (x + 55) +
+              "," +
+              cy +
+              " " +
+              x +
+              "," +
+              (cy + 36) +
+              '" fill="' +
+              F +
+              '" stroke="' +
+              C +
+              '" stroke-width="2"/>';
+          else if (n[0] == "i")
+            s =
+              '<rect x="' +
+              (x - 52) +
+              '" y="' +
+              (cy - 24) +
+              '" width="104" height="48" rx="24" fill="' +
+              F +
+              '" stroke="' +
+              C +
+              '" stroke-width="2" stroke-dasharray="5 3"/>';
+          else
+            s =
+              '<rect x="' +
+              (x - 52) +
+              '" y="' +
+              (cy - 24) +
+              '" width="104" height="48" rx="4" fill="' +
+              F +
+              '" stroke="' +
+              C +
+              '" stroke-width="2"/>';
+          var w = n[1].split(" "),
+            t = "";
+          if (w.length > 2 || n[1].length > 13) {
+            var h = Math.ceil(w.length / 2);
+            t =
+              '<text x="' +
+              x +
+              '" y="' +
+              (cy - 2) +
+              '" fill="' +
+              tc +
+              '" text-anchor="middle" font-size="11">' +
+              w.slice(0, h).join(" ") +
+              '</text><text x="' +
+              x +
+              '" y="' +
+              (cy + 12) +
+              '" fill="' +
+              tc +
+              '" text-anchor="middle" font-size="11">' +
+              w.slice(h).join(" ") +
+              "</text>";
+          } else
+            t = '<text x="' + x + '" y="' + (cy + 4) + '" fill="' + tc + '" text-anchor="middle">' + n[1] + "</text>";
+          o += s + t;
+        });
+        for (var i = 0; i < N.length - 1; i++) {
+          var a = N[i][0] == "d" ? 55 : N[i][0] == "s" ? 44 : 52,
+            b = N[i + 1][0] == "d" ? 55 : N[i + 1][0] == "e" ? 44 : 52;
+          ln(cx(i) + a, cy, cx(i + 1) - b, cy, N[i][0] == "d" ? "Ya" : "");
+        }
+        // look back: dari decision gagal kembali ke halaman sebelumnya
+        [
+          [2, 1],
+          [5, 4],
+          [7, 6],
+        ].forEach(function (p) {
+          var x1 = cx(p[0]),
+            x2 = cx(p[1]);
+          o +=
+            '<path d="M' +
+            x1 +
+            " " +
+            (cy + 36) +
+            "V150H" +
+            x2 +
+            "V" +
+            (cy + 26) +
+            '" stroke="#d946ef" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#a)"/><text x="' +
+            (x1 + x2) / 2 +
+            '" y="165" fill="#d946ef" text-anchor="middle" font-size="11">Tidak: kembali</text>';
+        });
+        document.getElementById("flow").innerHTML = o + "</svg>";
+      })();
+    </script>
+  </body>
 </html>
