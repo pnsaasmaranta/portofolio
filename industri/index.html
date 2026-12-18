@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PupukKu — Web Panel Pengawas &amp; Integrasi Kios | Kelompok 8</title>
+    <meta
+      name="description"
+      content="Web Panel Pengawas PupukKu: Sistem pemantauan distribusi pupuk bersubsidi, peta stok kios real-time, tindak lanjut aduan HET, dan sinkronisasi QR e-RDKK."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Mobile Sidebar Backdrop -->
+      <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+      <!-- =================================================================
+           SIDEBAR — Deep Forest Green (#0F3D26) sesuai Figma P1
+           ================================================================= -->
+      <aside id="sidebar" class="sidebar" aria-label="Navigasi Panel Pengawas">
+        <div class="brand-lockup">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">PupukKu</div>
+            <div class="brand-sub">Panel Pengawas</div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" role="navigation">
+          <button class="nav-item active" data-view="ringkasan" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="7" height="7" x="3" y="3" rx="1.5" />
+              <rect width="7" height="7" x="14" y="3" rx="1.5" />
+              <rect width="7" height="7" x="14" y="14" rx="1.5" />
+              <rect width="7" height="7" x="3" y="14" rx="1.5" />
+            </svg>
+            <span>Ringkasan</span>
+          </button>
+
+          <button class="nav-item" data-view="peta-stok" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Peta Stok</span>
+          </button>
+
+          <button class="nav-item" data-view="aduan" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+              <line x1="4" x2="4" y1="22" y2="15" />
+            </svg>
+            <span>Aduan</span>
+            <span id="sidebarAduanBadge" class="nav-badge">124</span>
+          </button>
+
+          <button class="nav-item" data-view="kios" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+              <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
+              <path d="M2 7h20" />
+              <path d="M22 7v3a2 2 0 0 1-2 2v0a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12v0a2 2 0 0 1-2-2V7" />
+            </svg>
+            <span>Kios &amp; Distributor</span>
+          </button>
+
+          <button class="nav-item" data-view="petani" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Petani &amp; Gapoktan</span>
+          </button>
+
+          <button class="nav-item" data-view="laporan" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+              <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+              <path d="M10 9H8" />
+              <path d="M16 13H8" />
+              <path d="M16 17H8" />
+            </svg>
+            <span>Laporan</span>
+          </button>
+
+          <div class="sidebar-section-label">Ekosistem Lapangan</div>
+          <button id="openKiosSimSidebar" class="kios-sim-trigger" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="5" height="5" x="3" y="3" rx="1" />
+              <rect width="5" height="5" x="16" y="3" rx="1" />
+              <rect width="5" height="5" x="3" y="16" rx="1" />
+              <path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+              <path d="M21 21v.01" />
+              <path d="M12 7v3a2 2 0 0 1-2 2H7" />
+              <path d="M3 12h.01" />
+              <path d="M12 3h.01" />
+              <path d="M12 16v.01" />
+              <path d="M16 12h1" />
+              <path d="M21 12v.01" />
+              <path d="M12 21v-1" />
+            </svg>
+            <span>Simulasi Kios (K1/K2)</span>
+            <span id="sidebarQueueBadge" class="kios-sim-badge tabular">2</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="profile-card">
+            <div class="profile-avatar" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M20 21a8 8 0 0 0-16 0" />
+              </svg>
+            </div>
+            <div>
+              <div class="profile-title">Dinas Pertanian</div>
+              <div class="profile-sub">Pengawas Kab. Contoh</div>
+            </div>
+          </div>
+
+          <div class="sidebar-links">
+            <a href="../index.html#work" class="sidebar-back-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" />
+              </svg>
+              Portofolio K8
+            </a>
+            <a
+              href="https://www.figma.com/design/RPohHTHSytXZEaqUAIawV9/PupukKu---Prototype-UI-UX?node-id=0-1&t=NI7sVrbT2trqYNAk-1"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sidebar-back-link"
+              title="Buka Desain Asli di Figma"
+            >
+              Figma
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h6v6" />
+                <path d="M10 14 21 3" />
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- =================================================================
+           MAIN CONTENT WORKSPACE
+           ================================================================= -->
+      <main class="main-area">
+        <!-- Top Header Bar -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Buka menu navigasi">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+            </button>
+            <div>
+              <h1 id="pageTitle" class="page-title">Ringkasan Wilayah</h1>
+              <p id="pageSubtitle" class="page-subtitle">
+                <span>Kab. Contoh &middot; Musim Tanam I 2026/27 &middot; data per 13 Des 2026</span>
+                <span id="liveSyncBadge" class="sync-pill">
+                  <span class="sync-dot"></span>
+                  Sinkron Kios Aktif
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <div class="topbar-controls">
+            <!-- Global Search -->
+            <div class="search-wrap">
+              <div class="search-input-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  id="globalSearchInput"
+                  type="search"
+                  placeholder="Cari kios, desa, aduan..."
+                  autocomplete="off"
+                  aria-label="Cari kios, desa, atau nomor aduan"
+                />
+              </div>
+              <div id="searchDropdown" class="search-dropdown" role="listbox"></div>
+            </div>
+
+            <!-- Period Filter -->
+            <select id="periodSelect" class="select-control" aria-label="Filter periode data">
+              <option value="7d">7 hari terakhir</option>
+              <option value="30d" selected>30 hari terakhir</option>
+              <option value="mt1">Musim Tanam I</option>
+            </select>
+
+            <!-- Export Button (Iterasi 3) -->
+            <div class="popover-anchor">
+              <button id="exportBtn" class="btn btn-outline" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
+                <span>Ekspor Laporan</span>
+              </button>
+              <div id="exportPopover" class="popover-menu">
+                <button class="popover-item" data-export="realisasi" type="button">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  Unduh CSV Realisasi Wilayah
+                </button>
+                <button class="popover-item" data-export="aduan" type="button">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+                  Unduh CSV Rekap Aduan HET
+                </button>
+                <button class="popover-item" data-export="print" type="button">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                  Cetak / Simpan PDF Rapat
+                </button>
+              </div>
+            </div>
+
+            <!-- Notification Bell -->
+            <div class="popover-anchor">
+              <button id="notifBtn" class="icon-btn" type="button" aria-label="Notifikasi pengawasan">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                </svg>
+                <span id="notifDot" class="notif-dot"></span>
+              </button>
+              <div id="notifPopover" class="popover-menu notif-popover">
+                <div class="notif-head">
+                  <strong style="font-size: 13px;">Aktivitas &amp; Peringatan</strong>
+                  <button id="markReadBtn" class="card-meta-link" type="button" style="font-size: 11.5px;">Tandai dibaca</button>
+                </div>
+                <div id="notifList" class="notif-list"></div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- ===============================================================
+             VIEW 1: RINGKASAN WILAYAH (P1 Dashboard Pengawas 1440x900)
+             =============================================================== -->
+        <section id="view-ringkasan" class="view-section active" aria-label="Ringkasan Wilayah">
+          <!-- 4 KPI Cards -->
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <div class="kpi-label">Realisasi penyaluran</div>
+              <div id="kpiRealisasiVal" class="kpi-value green">57%</div>
+              <div id="kpiRealisasiDelta" class="kpi-delta"><span class="up">&#8593;</span> +4% vs bulan lalu</div>
+              <div class="progress-track">
+                <div id="kpiRealisasiBar" class="progress-fill green" style="width: 57%;"></div>
+              </div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-label">Penerima terverifikasi</div>
+              <div id="kpiVerifVal" class="kpi-value green">87%</div>
+              <div id="kpiVerifDelta" class="kpi-delta"><span class="up">&#8593;</span> +2,1% vs bulan lalu</div>
+              <div class="progress-track">
+                <div id="kpiVerifBar" class="progress-fill green" style="width: 87%;"></div>
+              </div>
+            </div>
+
+            <div id="kpiAduanCard" class="card kpi-card clickable" title="Buka daftar aduan">
+              <div class="kpi-label">Aduan terbuka</div>
+              <div id="kpiAduanVal" class="kpi-value red">124</div>
+              <div id="kpiAduanDelta" class="kpi-delta"><span class="down">&#8595;</span> +18 minggu ini</div>
+              <div class="progress-track">
+                <div id="kpiAduanBar" class="progress-fill red" style="width: 42%;"></div>
+              </div>
+            </div>
+
+            <div id="kpiKiosCard" class="card kpi-card clickable" title="Filter kios skor rendah">
+              <div class="kpi-label">Kios skor rendah</div>
+              <div id="kpiKiosVal" class="kpi-value green">9</div>
+              <div id="kpiKiosDelta" class="kpi-delta"><span class="down">&#8595;</span> dari 62 kios</div>
+              <div class="progress-track">
+                <div id="kpiKiosBar" class="progress-fill amber" style="width: 15%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Realisasi Kecamatan + Sebaran Stok Kios -->
+          <div class="split-grid">
+            <article class="card">
+              <div class="card-header">
+                <h2 class="card-title">Realisasi penyaluran per kecamatan</h2>
+                <span class="target-badge">
+                  <span class="target-dash-sample"></span>
+                  Target &ge; 70%
+                </span>
+              </div>
+              <div id="districtChartContainer" class="district-chart"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header" style="margin-bottom: 12px;">
+                <h2 class="card-title">Sebaran stok kios</h2>
+                <div class="map-filter-chips" id="miniMapFilters">
+                  <button class="chip-btn active" data-status="all" type="button">Semua</button>
+                  <button class="chip-btn" data-status="aman" type="button"><span class="dot aman"></span>Aman</button>
+                  <button class="chip-btn" data-status="menipis" type="button"><span class="dot menipis"></span>Menipis</button>
+                  <button class="chip-btn" data-status="habis" type="button"><span class="dot habis"></span>Habis</button>
+                </div>
+              </div>
+
+              <div class="map-wrap">
+                <div id="miniMapStage" class="map-stage">
+                  <!-- Stylized Agro Map SVG (Faithful to Figma) -->
+                  <svg class="map-svg" viewBox="0 0 420 220" preserveAspectRatio="none" aria-hidden="true">
+                    <rect width="420" height="220" fill="#eef6ef" />
+                    <!-- Agricultural Land Parcels -->
+                    <rect x="14" y="14" width="112" height="46" rx="8" fill="#dcecd9" />
+                    <rect x="142" y="14" width="102" height="62" rx="8" fill="#e5f2e4" />
+                    <rect x="260" y="14" width="46" height="44" rx="8" fill="#d8ebd6" />
+                    <rect x="318" y="14" width="84" height="44" rx="8" fill="#d9ecd7" />
+                    <rect x="14" y="74" width="112" height="44" rx="8" fill="#e4f1e3" />
+                    <rect x="142" y="90" width="102" height="58" rx="8" fill="#e8f4e7" />
+                    <rect x="260" y="74" width="142" height="62" rx="8" fill="#e1f0e0" />
+                    <rect x="14" y="132" width="112" height="74" rx="8" fill="#e6f2e5" />
+                    <rect x="142" y="160" width="102" height="46" rx="8" fill="#dfeedd" />
+                    <rect x="260" y="150" width="142" height="56" rx="8" fill="#e4f2e3" />
+                    <!-- Road Grid -->
+                    <line x1="134" y1="0" x2="134" y2="220" stroke="#ffffff" stroke-width="5" />
+                    <line x1="252" y1="0" x2="252" y2="220" stroke="#ffffff" stroke-width="5" />
+                    <line x1="0" y1="67" x2="420" y2="67" stroke="#ffffff" stroke-width="4.5" />
+                    <line x1="0" y1="142" x2="420" y2="142" stroke="#ffffff" stroke-width="4.5" />
+                    <!-- Winding River -->
+                    <path
+                      d="M -10 156 C 72 134, 128 182, 206 154 C 284 126, 336 92, 430 108"
+                      fill="none"
+                      stroke="#bde4fa"
+                      stroke-width="20"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M -10 156 C 72 134, 128 182, 206 154 C 284 126, 336 92, 430 108"
+                      fill="none"
+                      stroke="#d8f0fc"
+                      stroke-width="7"
+                      stroke-linecap="round"
+                      opacity="0.7"
+                    />
+                  </svg>
+                  <div id="miniMapPins"></div>
+                </div>
+                <div id="miniMapTooltip" class="map-tooltip map-tooltip-float-above"></div>
+              </div>
+
+              <div class="map-legend">
+                <div class="map-legend-items">
+                  <span class="map-legend-item"><span class="dot aman"></span>Aman</span>
+                  <span class="map-legend-item"><span class="dot menipis"></span>Menipis</span>
+                  <span class="map-legend-item"><span class="dot habis"></span>Habis</span>
+                </div>
+                <button class="card-meta-link" data-jump="peta-stok" type="button" style="font-size: 12px;">Buka peta penuh &rarr;</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Row 3: Aduan Terbaru + Skor Kinerja Kios -->
+          <div class="split-grid">
+            <article class="card">
+              <div class="card-header">
+                <h2 class="card-title">Aduan terbaru</h2>
+                <button class="card-meta-link" data-jump="aduan" type="button">Lihat semua</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>No. aduan</th>
+                      <th>Jenis masalah</th>
+                      <th>Kios</th>
+                      <th>Wilayah</th>
+                      <th>Status</th>
+                      <th style="text-align: right;">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentAduanBody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h2 class="card-title">Skor kinerja kios</h2>
+                <button class="card-meta-link" data-jump="kios" type="button">62 kios</button>
+              </div>
+              <div id="kiosScoreList" class="score-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 2: PETA STOK
+             =============================================================== -->
+        <section id="view-peta-stok" class="view-section" aria-label="Peta Stok Kios">
+          <div class="filter-bar">
+            <div class="tab-pills" id="fullMapStatusFilters">
+              <button class="tab-pill active" data-status="all" type="button">Semua Kios</button>
+              <button class="tab-pill" data-status="aman" type="button">Aman</button>
+              <button class="tab-pill" data-status="menipis" type="button">Menipis</button>
+              <button class="tab-pill" data-status="habis" type="button">Habis (Prioritas)</button>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <select id="fullMapDistrictFilter" class="select-control" aria-label="Filter kecamatan">
+                <option value="all">Semua Kecamatan</option>
+                <option value="Kec. Ngadi">Kec. Ngadi</option>
+                <option value="Kec. Sumber">Kec. Sumber</option>
+                <option value="Kec. Tirto">Kec. Tirto</option>
+                <option value="Kec. Mulyo">Kec. Mulyo</option>
+                <option value="Kec. Harjo">Kec. Harjo</option>
+                <option value="Kec. Rejo">Kec. Rejo</option>
+              </select>
+              <button id="openKiosSimFromMap" class="btn btn-gold" type="button">
+                Simulasi Restock / Scan Kios
+              </button>
+            </div>
+          </div>
+
+          <div class="peta-full-grid">
+            <article class="card">
+              <div class="card-header" style="margin-bottom: 14px;">
+                <h2 class="card-title">Peta Sebaran Stok Pupuk Bersubsidi — Kab. Contoh</h2>
+                <span class="target-badge">Klik pin untuk detail stok &amp; pasokan</span>
+              </div>
+              <div id="fullMapStage" class="map-stage map-large">
+                <svg class="map-svg" viewBox="0 0 680 420" preserveAspectRatio="none" aria-hidden="true">
+                  <rect width="680" height="420" fill="#eef6ef" />
+                  <rect x="20" y="20" width="180" height="105" rx="12" fill="#dcecd9" />
+                  <rect x="220" y="20" width="210" height="105" rx="12" fill="#e5f2e4" />
+                  <rect x="450" y="20" width="210" height="105" rx="12" fill="#d9ecd7" />
+                  <rect x="20" y="145" width="180" height="120" rx="12" fill="#e3f1e2" />
+                  <rect x="220" y="145" width="210" height="120" rx="12" fill="#e8f4e7" />
+                  <rect x="450" y="145" width="210" height="120" rx="12" fill="#dff0de" />
+                  <rect x="20" y="285" width="180" height="115" rx="12" fill="#e6f2e5" />
+                  <rect x="220" y="285" width="210" height="115" rx="12" fill="#dfeedd" />
+                  <rect x="450" y="285" width="210" height="115" rx="12" fill="#e4f2e3" />
+                  <!-- District labels -->
+                  <text x="36" y="46" font-size="12" font-weight="700" fill="#5e846c">KEC. NGADI</text>
+                  <text x="236" y="46" font-size="12" font-weight="700" fill="#5e846c">KEC. SUMBER</text>
+                  <text x="466" y="46" font-size="12" font-weight="700" fill="#5e846c">KEC. TIRTO</text>
+                  <text x="36" y="171" font-size="12" font-weight="700" fill="#5e846c">KEC. MULYO</text>
+                  <text x="236" y="311" font-size="12" font-weight="700" fill="#5e846c">KEC. HARJO</text>
+                  <text x="466" y="311" font-size="12" font-weight="700" fill="#5e846c">KEC. REJO</text>
+                  <!-- Roads -->
+                  <line x1="210" y1="0" x2="210" y2="420" stroke="#ffffff" stroke-width="7" />
+                  <line x1="440" y1="0" x2="440" y2="420" stroke="#ffffff" stroke-width="7" />
+                  <line x1="0" y1="135" x2="680" y2="135" stroke="#ffffff" stroke-width="7" />
+                  <line x1="0" y1="275" x2="680" y2="275" stroke="#ffffff" stroke-width="7" />
+                  <!-- River -->
+                  <path
+                    d="M -10 296 C 110 250, 220 340, 345 278 C 460 220, 560 170, 690 205"
+                    fill="none"
+                    stroke="#bde4fa"
+                    stroke-width="28"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <div id="fullMapPins"></div>
+                <div id="fullMapTooltip" class="map-tooltip"></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header" style="margin-bottom: 14px;">
+                <h2 class="card-title">Daftar Kios Terpantau</h2>
+                <span id="fullMapCount" class="target-badge tabular">8 kios</span>
+              </div>
+              <div id="fullMapKiosList" class="kios-stock-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 3: ADUAN
+             =============================================================== -->
+        <section id="view-aduan" class="view-section" aria-label="Manajemen Aduan">
+          <div class="filter-bar">
+            <div class="tab-pills" id="aduanStatusTabs">
+              <button class="tab-pill active" data-status="all" type="button">Semua Status</button>
+              <button class="tab-pill" data-status="Baru" type="button">Baru</button>
+              <button class="tab-pill" data-status="Diproses" type="button">Diproses</button>
+              <button class="tab-pill" data-status="Selesai" type="button">Selesai</button>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <select id="aduanCategoryFilter" class="select-control" aria-label="Filter jenis masalah">
+                <option value="all">Semua Jenis Masalah</option>
+                <option value="Harga di atas HET">Harga di atas HET</option>
+                <option value="Dipaksa beli nonsubsidi">Dipaksa beli nonsubsidi</option>
+                <option value="Stok kosong saat jadwal">Stok kosong saat jadwal</option>
+                <option value="Data penerima salah">Data penerima salah</option>
+              </select>
+              <button id="addAduanBtn" class="btn btn-primary" type="button">+ Catat Aduan Lapangan</button>
+            </div>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Daftar Tiket Aduan Pelanggaran HET &amp; Stok</h2>
+              <span id="aduanSummaryMeta" class="target-badge tabular"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>No. aduan</th>
+                    <th>Tanggal</th>
+                    <th>Jenis masalah</th>
+                    <th>Kios</th>
+                    <th>Wilayah</th>
+                    <th>Pelapor</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="fullAduanBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 4: KIOS & DISTRIBUTOR
+             =============================================================== -->
+        <section id="view-kios" class="view-section" aria-label="Kios dan Distributor">
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <div class="kpi-label">Total Kios Resmi</div>
+              <div class="kpi-value green">62</div>
+              <div class="kpi-delta">Aktif di 6 kecamatan</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">Kinerja Baik (&ge; 4,0)</div>
+              <div class="kpi-value green">53</div>
+              <div class="kpi-delta">85,5% patuh HET &amp; e-RDKK</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">Kios Skor Rendah (&lt; 3,5)</div>
+              <div class="kpi-value red">9</div>
+              <div class="kpi-delta">Prioritas inspeksi lapangan</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">Distributor Mitra</div>
+              <div class="kpi-value green">4</div>
+              <div class="kpi-delta">CV Tani Abadi, PT Agro Makmur, dll.</div>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="tab-pills" id="kiosFilterTabs">
+              <button class="tab-pill active" data-kfilter="all" type="button">Semua Kios</button>
+              <button class="tab-pill" data-kfilter="low" type="button">Skor Rendah (&lt; 3,5)</button>
+              <button class="tab-pill" data-kfilter="critical" type="button">Stok Menipis / Habis</button>
+            </div>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Direktori Kios Resmi &amp; Audit Kepatuhan HET</h2>
+              <span class="target-badge">Klik baris untuk profil lengkap &amp; inspeksi</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kode &amp; Nama Kios</th>
+                    <th>Wilayah</th>
+                    <th>Distributor</th>
+                    <th>Stok Urea / NPK / Org</th>
+                    <th>Status Stok</th>
+                    <th>Skor Kinerja</th>
+                    <th style="text-align: right;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="kiosDirectoryBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 5: PETANI & GAPOKTAN
+             =============================================================== -->
+        <section id="view-petani" class="view-section" aria-label="Petani dan Gapoktan">
+          <div class="filter-bar">
+            <div class="tab-pills" id="petaniFilterTabs">
+              <button class="tab-pill active" data-pfilter="all" type="button">Semua Penerima e-RDKK</button>
+              <button class="tab-pill" data-pfilter="Menunggu Tebus" type="button">Menunggu Tebus</button>
+              <button class="tab-pill" data-pfilter="Sudah Ditebus" type="button">Sudah Ditebus (Tersinkron)</button>
+            </div>
+            <button id="openKiosSimFromPetani" class="btn btn-gold" type="button">
+              Verifikasi QR Pak Slamet (K2)
+            </button>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Verifikasi Penerima e-RDKK &amp; Serapan Gapoktan</h2>
+              <span class="target-badge">Sinkronisasi langsung dengan QR Kios</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kode Tebus</th>
+                    <th>Nama Petani &amp; Gapoktan</th>
+                    <th>Wilayah &amp; Kios</th>
+                    <th>Alokasi Urea / NPK</th>
+                    <th>Total HET</th>
+                    <th>Status Verifikasi</th>
+                  </tr>
+                </thead>
+                <tbody id="petaniTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 6: LAPORAN & EKSPOR
+             =============================================================== -->
+        <section id="view-laporan" class="view-section" aria-label="Laporan dan Ekspor">
+          <div class="report-grid">
+            <article class="card report-card">
+              <div>
+                <div class="report-icon-box" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                </div>
+                <h3 class="card-title" style="margin-top: 14px;">Laporan Realisasi Kecamatan</h3>
+                <p style="font-size: 13px; color: var(--ink-500); margin: 6px 0 0; line-height: 1.55;">
+                  Rekapitulasi persentase penyaluran Urea, NPK Phonska, dan Pupuk Organik terhadap target &ge;70% di 6 kecamatan.
+                </p>
+              </div>
+              <button class="btn btn-soft" data-export="realisasi" type="button">Unduh CSV Realisasi</button>
+            </article>
+
+            <article class="card report-card">
+              <div>
+                <div class="report-icon-box" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+                </div>
+                <h3 class="card-title" style="margin-top: 14px;">Log Audit Aduan HET &amp; Stok</h3>
+                <p style="font-size: 13px; color: var(--ink-500); margin: 6px 0 0; line-height: 1.55;">
+                  Daftar lengkap tiket aduan lapangan beserta bukti foto/GPS, status penanganan, dan catatan pengawas Dinas Pertanian.
+                </p>
+              </div>
+              <button class="btn btn-soft" data-export="aduan" type="button">Unduh CSV Aduan</button>
+            </article>
+
+            <article class="card report-card">
+              <div>
+                <div class="report-icon-box" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                </div>
+                <h3 class="card-title" style="margin-top: 14px;">Ringkasan Eksekutif Rapat Dinas</h3>
+                <p style="font-size: 13px; color: var(--ink-500); margin: 6px 0 0; line-height: 1.55;">
+                  Format siap cetak (PDF / Print) untuk evaluasi Musim Tanam I 2026/27 bersama distributor dan koordinator kecamatan.
+                </p>
+              </div>
+              <button class="btn btn-primary" data-export="print" type="button">Cetak / Simpan PDF</button>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Dokumentasi Proyek Industri UI/UX — PupukKu (Kelompok 8)</h2>
+              <a
+                href="https://www.figma.com/design/RPohHTHSytXZEaqUAIawV9/PupukKu---Prototype-UI-UX?node-id=0-1&t=NI7sVrbT2trqYNAk-1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm btn-outline"
+              >
+                Buka Prototype Figma &nearr;
+              </a>
+            </div>
+            <div class="detail-kv-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+              <div class="detail-kv">
+                <span>Metode Perancangan</span>
+                <strong>Design Thinking (5 Tahap)</strong>
+              </div>
+              <div class="detail-kv">
+                <span>Validasi Usability Testing</span>
+                <strong>5 Partisipan Industri &middot; 100% TSR</strong>
+              </div>
+              <div class="detail-kv">
+                <span>Skor SUS Pasca-Iterasi</span>
+                <strong style="color: var(--forest-700);">87,0 / 100 (Excellent)</strong>
+              </div>
+              <div class="detail-kv">
+                <span>Tim Penyusun (S1 PTI UM)</span>
+                <strong>Kelompok 8 (2026)</strong>
+              </div>
+            </div>
+            <p style="font-size: 13.5px; color: var(--ink-500); line-height: 1.65; margin: 14px 0 0;">
+              Implementasi web interaktif ini menerjemahkan seluruh hasil riset <em>Empathize</em> hingga <em>3 Iterasi Desain</em> dari laporan Proyek Industri PupukKu: penambahan garis vertikal putus-putus <strong>Target &ge;70%</strong> pada grafik kecamatan, <strong>tooltip &amp; filter interaktif</strong> pada Peta Stok, kontras lencana <strong>WCAG &ge;4,5:1</strong> dengan tombol cepat <strong>Tindak Lanjuti</strong>, tombol <strong>Ekspor Laporan</strong>, serta simulasi sinkronisasi <em>real-time</em> modul Kios (<strong>K1 Dashboard Kios &rarr; K2 Scan QR e-RDKK</strong>).
+            </p>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- ===================================================================
+         SLIDE-OVER DRAWER (Detail Aduan / Profil Kios / Catat Aduan Baru)
+         =================================================================== -->
+    <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+    <aside id="drawerPanel" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-header">
+        <div>
+          <h2 id="drawerTitle" class="card-title">Detail</h2>
+          <div id="drawerSub" style="font-size: 12px; color: var(--ink-500); margin-top: 2px;"></div>
+        </div>
+        <button id="drawerCloseBtn" class="icon-btn" style="width: 34px; height: 34px;" type="button" aria-label="Tutup panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+      <div id="drawerFooter" class="drawer-footer"></div>
+    </aside>
+
+    <!-- ===================================================================
+         MODAL SIMULASI KIOS (K1 Dashboard Kios & K2 Scan QR e-RDKK)
+         =================================================================== -->
+    <div id="kiosSimModal" class="sim-modal-wrap" role="dialog" aria-modal="true" aria-labelledby="kiosSimTitle">
+      <div class="sim-stage">
+        <div class="sim-info-col">
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+              <span class="sync-pill"><span class="sync-dot"></span> Integrasi Lapangan Live</span>
+              <button id="closeKiosSimBtn" class="icon-btn" style="width: 34px; height: 34px;" type="button" aria-label="Tutup simulasi kios">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+              </button>
+            </div>
+            <h2 id="kiosSimTitle" style="margin: 0 0 8px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em;">
+              Simulasi Sinkronisasi Kios (K1 &amp; K2)
+            </h2>
+            <p style="margin: 0 0 16px; font-size: 13.5px; color: var(--ink-500); line-height: 1.6;">
+              Coba alur kerja petugas <strong>Kios Tani Jaya (KJ-0142)</strong> di ponsel sebelah kanan. Setiap pembaruan stok (<strong>+ Perbarui</strong>) maupun verifikasi QR e-RDKK (<strong>Konfirmasi Penyerahan</strong>) langsung menyinkronkan angka realisasi, peta stok, dan data petani di <strong>Panel Pengawas P1</strong> secara <em>real-time</em>.
+            </p>
+
+            <div class="detail-kv" style="margin-bottom: 12px;">
+              <span>Langkah Uji Alur End-to-End</span>
+              <ol style="margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-700); line-height: 1.65;">
+                <li>Tekan <strong>+ Perbarui</strong> pada Pupuk Organik untuk mengisi stok 0 kg &rarr; Tersedia.</li>
+                <li>Tekan tombol kuning <strong>Scan Kode Tebus</strong> untuk membuka layar <strong>K2</strong>.</li>
+                <li>Periksa kuota e-RDKK <strong>Pak Slamet (PK-2612-0842)</strong> &amp; total HET <strong>Rp 215.000</strong>.</li>
+                <li>Klik <strong>Konfirmasi Penyerahan</strong> &amp; lihat dasbor Pengawas P1 ter-update otomatis!</li>
+              </ol>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border); padding-top: 14px;">
+            <div style="display: flex; gap: 8px;">
+              <button id="switchK1Btn" class="btn btn-sm btn-soft" type="button">Layar K1</button>
+              <button id="switchK2Btn" class="btn btn-sm btn-outline" type="button">Layar K2 (QR)</button>
+            </div>
+            <button id="doneKiosSimBtn" class="btn btn-sm btn-primary" type="button">Selesai &amp; Lihat P1</button>
+          </div>
+        </div>
+
+        <!-- Mobile Device Frame (K1 & K2 Faithful to Figma) -->
+        <div class="phone-frame" id="phoneFrame"></div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
